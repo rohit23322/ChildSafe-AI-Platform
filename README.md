@@ -1,82 +1,247 @@
-# ChildSafe AI – Missing & Found Children Platform
+# 🛡️ ChildSafe AI
+### AI-Powered Missing & Found Children Reporting Platform
 
-An AI-assisted platform designed to help report, search, and identify potential matches between missing and found children.
+<p align="center">
+  **Building a safer community through technology and intelligent matching.**
+</p>
 
-## Project Overview
+---
 
-ChildSafe AI provides a centralized platform where users can report missing or found children, search reports, and review potential matches using intelligent matching techniques.
+## 📌 Overview
 
-## Key Features
+**ChildSafe AI** is an intelligent missing and found children reporting platform developed to support the reporting, searching, and identification of potential matches between missing and found child reports.
 
-- User registration and secure login
-- JWT-based authentication
-- Missing and found child reporting
-- Child image upload
-- AI-assisted potential match detection
-- Admin dashboard and user management
-- Reporter messaging system
-- Photo review and verification workflow
-- Real-time communication using WebSockets
+The platform combines a Python FastAPI backend, MySQL database, web-based frontend, and AI-assisted matching techniques to help users and administrators manage reports efficiently.
 
-## Technology Stack
+It also provides authentication, image management, real-time communication, and a human-reviewed verification workflow.
 
-**Backend:** Python, FastAPI
+## 🎯 Key Features
 
-**Database:** MySQL
+| Feature | Description |
+|---|---|
+| 🔐 Secure Authentication | User registration, login, OAuth2 and JWT authentication |
+| 👶 Child Reporting | Submit missing and found child reports |
+| 🖼️ Image Management | Upload and retrieve child report images |
+| 🤖 AI-Assisted Matching | Identify potential matches using similarity-based techniques |
+| 🔎 Semantic Search | Search reports using semantic matching functionality |
+| 📊 Admin Dashboard | Monitor reports, users, and platform statistics |
+| 💬 Messaging System | Communication between administrators and reporters |
+| ⚡ Real-Time Communication | WebSocket-based communication |
+| ✅ Photo Review | Human review and verification of potential matches |
+| 👤 User Profiles | Manage user profile information |
 
-**Frontend:** HTML, CSS, JavaScript
+## 🧰 Technology Stack
 
-**Authentication:** OAuth2, JWT
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
 
-**AI / Matching:** Python, semantic search and similarity-based matching
+**Database**
+- MySQL
 
-**Tools:** Git, GitHub, VS Code, Postman
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
 
-## Project Structure
+**Authentication & Security**
+- OAuth2
+- JSON Web Tokens (JWT)
+
+**AI & Intelligent Matching**
+- Python-based similarity matching
+- Semantic search
+
+**Development Tools**
+- Visual Studio Code
+- Git & GitHub
+- Postman
+- Swagger / OpenAPI
+
+## 🏗️ Project Architecture
+
+The project follows a modular architecture that separates API routes, database models, validation schemas, and business services.
 
 ```text
-ChildSafe/
+ChildSafe-AI-Platform/
+│
 ├── app/
 │   ├── models/
+│   │   ├── __init__.py
+│   │   ├── child.py
+│   │   ├── message.py
+│   │   ├── photo_review.py
+│   │   └── user.py
+│   │
 │   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── auth.py
+│   │   ├── child.py
+│   │   ├── dashboard.py
+│   │   ├── image.py
+│   │   ├── message.py
+│   │   ├── photo_review.py
+│   │   ├── profile.py
+│   │   └── websocket.py
+│   │
 │   ├── schemas/
+│   │   ├── __init__.py
+│   │   ├── child_schema.py
+│   │   ├── message.py
+│   │   ├── photo_review_schema.py
+│   │   └── user_schema.py
+│   │
 │   ├── services/
+│   │   ├── ai_matching.py
+│   │   └── semantic_search.py
+│   │
 │   ├── database.py
+│   ├── dependencies.py
+│   ├── main.py
 │   ├── security.py
-│   └── main.py
+│   └── test_db.py
+│
 ├── frontend/
+│   ├── frontend/
+│   │   └── image.png
+│   ├── admin-children.css
+│   ├── admin-children.html
+│   ├── admin-children.js
+│   ├── admin-users.html
+│   ├── admin.html
+│   ├── ai-matches.html
+│   ├── child-details.html
+│   ├── dashboard.html
+│   ├── edit-child.html
+│   ├── image.png
+│   ├── index.html
+│   ├── login.html
+│   ├── my-reports.html
+│   ├── photo-review-history.html
+│   ├── photo-review.html
+│   ├── profile.html
+│   ├── register.html
+│   ├── report.html
+│   ├── script.js
+│   ├── search.html
+│   ├── style.css
+│   └── user-messages.html
+│
 ├── test_ai_matching.py
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## Installation
+## ⚙️ Backend Modules
 
-1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install project dependencies using `pip install -r requirements.txt` if the requirements file is provided.
-4. Configure database credentials and `SECRET_KEY` in a local `.env` file.
-5. Start the FastAPI application:
+| Module | Responsibility |
+|---|---|
+| `main.py` | FastAPI application entry point |
+| `database.py` | Database connectivity |
+| `dependencies.py` | Reusable application dependencies |
+| `security.py` | Authentication and JWT security |
+| `models/` | Database models |
+| `routes/` | REST API and WebSocket endpoints |
+| `schemas/` | Data validation and serialization |
+| `services/` | AI matching and semantic search |
+| `test_db.py` | Database testing |
+
+## 🤖 AI-Assisted Matching Workflow
+
+1. A user submits a missing or found child report.
+2. The application processes the available report information.
+3. The matching service evaluates similarities between reports.
+4. Potential matches are displayed for review.
+5. An authorized human reviewer verifies the information.
+6. Verification decisions are handled through the review workflow.
+
+**Important:** AI-generated matches are suggestions, not confirmed identities. Human verification is essential.
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/rohit23322/ChildSafe-AI-Platform.git
+```
+
+### 2. Open the project
+
+```bash
+cd ChildSafe-AI-Platform
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the environment
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Configure environment variables
+
+Create a local `.env` file in the project root and configure the database connection and secret key using the variable names expected by the application.
+
+Never upload this file to GitHub.
+
+### 6. Install dependencies
+
+Install the Python packages required by the application. Add a `requirements.txt` file to the repository to make dependency installation reproducible.
+
+### 7. Run the FastAPI application
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-6. Open the API documentation at:
+### 8. Open API documentation
 
-`http://127.0.0.1:8000/docs`
+```text
+http://127.0.0.1:8000/docs
+```
 
-## Security & Privacy
+## 🔒 Security & Privacy
 
-- Never commit `.env` files or credentials.
-- Do not upload real children's photographs or personal records.
-- Potential matches require human verification.
-- This project does not claim automated facial recognition.
+Child safety and privacy are central to this project.
 
-## Project Purpose
+- Do not publish real children's photographs or personal records.
+- Keep database credentials and secret keys in environment variables.
+- Exclude `.env` and private upload directories from Git.
+- Restrict access to sensitive report information.
+- Treat AI matching results as unverified suggestions.
+- Require authorized human review before confirming a match.
 
-To support child safety through accessible reporting, intelligent search, and human-reviewed potential matching.
+## 🔮 Future Enhancements
 
-**Developer:** Python Backend Developer
+- Advanced AI-powered image matching.
+- Face recognition research with strict privacy and legal safeguards.
+- Improved semantic search and matching accuracy.
+- Notification system for potential matches.
+- Enhanced analytics and reporting.
+- Deployment with secure cloud infrastructure.
 
-**Project:** ChildSafe AI
+*Future enhancements are planned features and are not represented as currently implemented.*
+
+## 👨‍💻 Developer
+
+**Rohit Khomane**
+
+Python Backend Developer | MCA Student
+
+GitHub: [@rohit23322](https://github.com/rohit23322)
+
+Project Repository: [ChildSafe AI Platform](https://github.com/rohit23322/ChildSafe-AI-Platform)
+
+---
+
+<p align="center">
+  **ChildSafe AI — Technology for a Safer Tomorrow.** 🛡️
+</p>
