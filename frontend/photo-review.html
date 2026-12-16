@@ -1,0 +1,1585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChildSafe | Admin Photo Review</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #14264b;
+    --blue: #2878e8;
+    --text: #1e293b;
+    --muted: #8492a6;
+    --border: #e8edf5;
+    --background: #f4f7fc;
+    --green: #168348;
+    --red: #dc2626;
+    --orange: #b7791f;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--navy);
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--blue);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand span {
+    color: #60a5fa;
+}
+
+.menu-title {
+    font-size: 10px;
+    color: #91a4c7;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 13px;
+    margin-bottom: 14px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #c5d1e5;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    transition: .2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--blue);
+    color: white;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 20px;
+}
+
+.sidebar-bottom p {
+    font-size: 11px;
+    color: #91a4c7;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h3 {
+    font-size: 16px;
+    color: #263b5e;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    background: #e5efff;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.admin-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.admin-info span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 4%;
+}
+
+/* PAGE HEADER */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.breadcrumb {
+    color: #8492a6;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.breadcrumb span {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    color: #172c52;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-badge {
+    background: #e8f1ff;
+    color: var(--blue);
+    padding: 11px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* STATUS */
+
+.message {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    display: none;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.message.success {
+    display: block;
+    background: #eaf9f0;
+    color: var(--green);
+    border: 1px solid #c9ebd6;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: var(--red);
+    border: 1px solid #f5d0d0;
+}
+
+.message.warning {
+    display: block;
+    background: #fff5df;
+    color: #825600;
+    border: 1px solid #f4e2b9;
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid #edf1f7;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(25,55,100,.04);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    color: #20365b;
+    font-size: 16px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+.step-label {
+    background: #edf4ff;
+    color: var(--blue);
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* SELECT REPORTS */
+
+.select-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field label {
+    display: block;
+    color: #40516c;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    background: white;
+    color: #334155;
+}
+
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40,120,232,.08);
+}
+
+.field small {
+    display: block;
+    color: #94a3b8;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #1d63c5;
+}
+
+.btn-secondary {
+    background: #edf3fc;
+    color: #31527e;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #e0eafa;
+}
+
+/* COMPARISON */
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.photo-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.photo-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: #f6f9ff;
+    border-bottom: 1px solid var(--border);
+}
+
+.photo-card-header h3 {
+    font-size: 13px;
+    color: #263b5e;
+}
+
+.report-tag {
+    background: #e5efff;
+    color: var(--blue);
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.found-tag {
+    background: #e5f8ed;
+    color: var(--green);
+}
+
+.photo-area {
+    height: 320px;
+    background: #f5f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.photo-area img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+.placeholder {
+    color: #8794a8;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.placeholder-icon {
+    display: block;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.details {
+    padding: 19px;
+    line-height: 1.9;
+    font-size: 11px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.details strong {
+    color: #334155;
+}
+
+/* REVIEW DECISION */
+
+.review-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.review-option {
+    background: white;
+    border: 1px solid #dce4ef;
+    color: #334155;
+    padding: 19px 12px;
+    border-radius: 11px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+    font-family: inherit;
+}
+
+.review-option:hover {
+    border-color: var(--blue);
+    background: #f6f9ff;
+}
+
+.review-option.active {
+    border: 2px solid var(--blue);
+    background: #edf4ff;
+}
+
+.option-icon {
+    font-size: 23px;
+    display: block;
+    margin-bottom: 11px;
+}
+
+.review-option strong {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.review-option small {
+    color: #8492a6;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* NOTES */
+
+.notes-field {
+    margin-top: 23px;
+}
+
+.notes-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.notes-field small {
+    color: #94a3b8;
+    font-size: 10px;
+    display: block;
+    margin-top: 8px;
+}
+
+/* SAFETY NOTICE */
+
+.safety-panel {
+    background: #fff9e9;
+    border: 1px solid #f3e2b8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.safety-panel h3 {
+    color: #865b09;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.safety-panel p {
+    color: #876c36;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #9aa6b6;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .compare-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        display: inline-flex;
+        margin-right: 5px;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    .container {
+        padding: 25px 17px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .select-grid,
+    .review-options {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .photo-area {
+        height: 260px;
+    }
+}
+
+@media(max-width: 430px) {
+    .admin-info {
+        display: none;
+    }
+
+    .photo-card-header {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <h2>Child<span>Safe</span></h2>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="admin.html">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a href="admin-children.html">
+            <span class="nav-icon">👶</span>
+            All Children
+        </a>
+
+        <a href="admin-users.html">
+            <span class="nav-icon">👥</span>
+            Manage Users
+        </a>
+
+        <a href="photo-review.html" class="active">
+            <span class="nav-icon">📸</span>
+            Photo Review
+        </a>
+
+        <a href="photo-review-history.html">
+            <span class="nav-icon">📋</span>
+            Photo Review History
+        </a>
+
+        <div class="menu-title" style="margin-top:30px;">OTHER</div>
+
+        <a href="index.html">
+            <span class="nav-icon">⌂</span>
+            Visit Website
+        </a>
+
+        <a href="#" id="logoutLink">
+            <span class="nav-icon">↪</span>
+            Logout
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>ChildSafe Admin Panel<br>Together for a Safer Tomorrow ❤️</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <h3>Photo Review Management</h3>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="container">
+
+            <!-- PAGE HEADER -->
+            <section class="page-heading">
+
+                <div>
+                    <div class="breadcrumb">
+                        Dashboard / <span>Photo Review</span>
+                    </div>
+
+                    <h1>AI-Assisted Photo Review</h1>
+
+                    <p>
+                        Compare Missing and Found reports using visible,
+                        non-biometric information and record an authorized
+                        human review decision.
+                    </p>
+                </div>
+
+                <div class="admin-badge">
+                    🛡️ ADMINISTRATOR PANEL
+                </div>
+
+            </section>
+
+            <div id="pageMessage" class="message" role="status" aria-live="polite"></div>
+
+            <!-- STEP 1: SELECT REPORTS -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Select Reports</h2>
+                        <p>Choose one active Missing report and one active Found report.</p>
+                    </div>
+
+                    <span class="step-label">STEP 01</span>
+                </div>
+
+                <div class="select-grid">
+
+                    <div class="field">
+                        <label for="missingReport">Missing Report</label>
+
+                        <select id="missingReport">
+                            <option value="">Loading reports...</option>
+                        </select>
+
+                        <small>Select the original Missing report.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="foundReport">Found Report</label>
+
+                        <select id="foundReport">
+                            <option value="">Loading reports...</option>
+                        </select>
+
+                        <small>Select the possible corresponding Found report.</small>
+                    </div>
+
+                </div>
+
+                <div class="button-row">
+
+                    <button class="btn btn-primary" id="compareBtn" type="button">
+                        Compare Selected Reports →
+                    </button>
+
+                    <button class="btn btn-secondary" id="clearBtn" type="button">
+                        Clear Comparison
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- STEP 2: PHOTO COMPARISON -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Report Comparison</h2>
+                        <p>Review uploaded photographs and available report information.</p>
+                    </div>
+
+                    <span class="step-label">STEP 02</span>
+                </div>
+
+                <div class="compare-grid">
+
+                    <!-- MISSING -->
+                    <div class="photo-card">
+
+                        <div class="photo-card-header">
+                            <h3>Missing Child Report</h3>
+                            <span class="report-tag">MISSING</span>
+                        </div>
+
+                        <div class="photo-area">
+
+                            <div id="missingPlaceholder" class="placeholder">
+                                <span class="placeholder-icon">📷</span>
+                                Select a Missing report to view its photograph.
+                            </div>
+
+                            <img id="missingPhoto" alt="Missing report photograph">
+
+                        </div>
+
+                        <div class="details" id="missingDetails">
+                            Report details will appear here.
+                        </div>
+
+                    </div>
+
+                    <!-- FOUND -->
+                    <div class="photo-card">
+
+                        <div class="photo-card-header">
+                            <h3>Found Child Report</h3>
+                            <span class="report-tag found-tag">FOUND</span>
+                        </div>
+
+                        <div class="photo-area">
+
+                            <div id="foundPlaceholder" class="placeholder">
+                                <span class="placeholder-icon">📷</span>
+                                Select a Found report to view its photograph.
+                            </div>
+
+                            <img id="foundPhoto" alt="Found report photograph">
+
+                        </div>
+
+                        <div class="details" id="foundDetails">
+                            Report details will appear here.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- STEP 3: MANUAL DECISION -->
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Manual Review Decision</h2>
+                        <p>Select the outcome after carefully reviewing both reports.</p>
+                    </div>
+
+                    <span class="step-label">STEP 03</span>
+                </div>
+
+                <div class="review-options">
+
+                    <button type="button" class="review-option" data-value="Possible Match">
+
+                        <span class="option-icon">✓</span>
+
+                        <strong>Possible Match</strong>
+
+                        <small>Information appears potentially consistent and requires verification.</small>
+
+                    </button>
+
+                    <button type="button" class="review-option" data-value="Not a Match">
+
+                        <span class="option-icon">✕</span>
+
+                        <strong>Not a Match</strong>
+
+                        <small>Available information does not support a possible match.</small>
+
+                    </button>
+
+                    <button type="button" class="review-option" data-value="Needs Further Review">
+
+                        <span class="option-icon">🔍</span>
+
+                        <strong>Needs Further Review</strong>
+
+                        <small>Additional authorized verification is required.</small>
+
+                    </button>
+
+                </div>
+
+                <div class="field notes-field">
+
+                    <label for="reviewNotes">Review Notes</label>
+
+                    <textarea
+                        id="reviewNotes"
+                        maxlength="2000"
+                        placeholder="Record relevant visible clothing, accessories, surroundings and the reasons for your decision..."
+                    ></textarea>
+
+                    <small>Minimum 3 characters. Maximum 2000 characters.</small>
+
+                </div>
+
+                <div class="button-row">
+
+                    <button class="btn btn-primary" id="saveReviewBtn" type="button">
+                        Save Review Decision
+                    </button>
+
+                    <a href="photo-review-history.html" class="btn btn-secondary" style="text-decoration:none;">
+                        View Review History
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- SAFETY NOTICE -->
+            <section class="safety-panel">
+
+                <h3>⚠ Child Safety and Verification Notice</h3>
+
+                <p>
+                    Photo similarities do not establish a child's identity.
+                    Do not use facial recognition or make decisions solely
+                    from photographs. Compare only relevant non-biometric
+                    details and follow authorized safeguarding and verification
+                    procedures before taking any action.
+                </p>
+
+            </section>
+
+            <footer class="footer">
+                © 2026 ChildSafe. Together for a Safer Tomorrow.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+// ==========================================
+// 1. API CONFIGURATION
+// ==========================================
+
+const API = "http://127.0.0.1:8000";
+
+const token =
+    localStorage.getItem("access_token") ||
+    sessionStorage.getItem("access_token");
+
+let selectedDecision = "";
+
+let comparedMissingId = null;
+let comparedFoundId = null;
+
+const missingSelect = document.getElementById("missingReport");
+const foundSelect = document.getElementById("foundReport");
+
+const pageMessage = document.getElementById("pageMessage");
+
+const compareBtn = document.getElementById("compareBtn");
+const saveReviewBtn = document.getElementById("saveReviewBtn");
+const clearBtn = document.getElementById("clearBtn");
+
+// ==========================================
+// 2. MESSAGE FUNCTION
+// ==========================================
+
+function showMessage(message, type = "error") {
+    pageMessage.textContent = message;
+    pageMessage.className = "message " + type;
+}
+
+function hideMessage() {
+    pageMessage.style.display = "none";
+}
+
+// ==========================================
+// 3. SAFE HTML FUNCTION
+// ==========================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// ==========================================
+// 4. AUTHENTICATION
+// ==========================================
+
+function authHeaders() {
+    return {
+        "Authorization": "Bearer " + token
+    };
+}
+
+// ==========================================
+// 5. API REQUEST
+// ==========================================
+
+async function apiRequest(url, options = {}) {
+
+    if (!token) {
+        throw new Error("Please log in using your admin account.");
+    }
+
+    const response = await fetch(API + url, {
+        ...options,
+        headers: {
+            ...authHeaders(),
+            ...(options.headers || {})
+        }
+    });
+
+    if (response.status === 401) {
+        localStorage.removeItem("access_token");
+        sessionStorage.removeItem("access_token");
+        window.location.href = "login.html";
+        throw new Error("Your session has expired. Please log in again.");
+    }
+
+    if (response.status === 403) {
+        throw new Error("Admin access is required.");
+    }
+
+    if (!response.ok) {
+        let detail = "Request failed.";
+
+        try {
+            const data = await response.json();
+            detail = data.detail || detail;
+        } catch {}
+
+        const error = new Error(detail);
+        error.status = response.status;
+        throw error;
+    }
+
+    return response;
+}
+
+// ==========================================
+// 6. REPORT LABEL
+// ==========================================
+
+function reportLabel(child) {
+    return `#${child.id} - ${child.child_name || "Child report"} - Age ${child.age}`;
+}
+
+// ==========================================
+// 7. LOAD REPORTS
+// ==========================================
+
+async function loadReports() {
+
+    missingSelect.innerHTML =
+        '<option value="">Loading reports...</option>';
+
+    foundSelect.innerHTML =
+        '<option value="">Loading reports...</option>';
+
+    try {
+
+        const response = await apiRequest("/children/admin/all");
+        const responseData = await response.json();
+
+        const reports = Array.isArray(responseData)
+            ? responseData
+            : responseData.children;
+
+        if (!Array.isArray(reports)) {
+            throw new Error("Invalid reports response from server.");
+        }
+
+        const missingReports = reports.filter(report =>
+            String(report.report_type || "").toLowerCase() === "missing" &&
+            String(report.status || "").toLowerCase() === "missing"
+        );
+
+        const foundReports = reports.filter(report =>
+            String(report.report_type || "").toLowerCase() === "found" &&
+            String(report.status || "").toLowerCase() === "found"
+        );
+
+        fillSelect(missingSelect, missingReports, "Missing");
+        fillSelect(foundSelect, foundReports, "Found");
+
+        showMessage(
+            `Reports loaded successfully. Missing: ${missingReports.length}, Found: ${foundReports.length}.`,
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("Load reports error:", error);
+
+        missingSelect.innerHTML =
+            '<option value="">Unable to load</option>';
+
+        foundSelect.innerHTML =
+            '<option value="">Unable to load</option>';
+
+        showMessage(error.message);
+
+    }
+}
+
+// ==========================================
+// 8. FILL DROPDOWNS
+// ==========================================
+
+function fillSelect(select, reports, type) {
+
+    select.innerHTML =
+        `<option value="">Select ${type} report</option>`;
+
+    if (reports.length === 0) {
+        select.innerHTML =
+            `<option value="">No active ${type} reports available</option>`;
+        return;
+    }
+
+    reports.forEach(report => {
+
+        const option = document.createElement("option");
+
+        option.value = report.id;
+        option.textContent = reportLabel(report);
+
+        select.appendChild(option);
+
+    });
+}
+
+// ==========================================
+// 9. RESET PHOTO
+// ==========================================
+
+function resetPhoto(imageElement, placeholder, message) {
+
+    if (imageElement.dataset.url) {
+        URL.revokeObjectURL(imageElement.dataset.url);
+        imageElement.dataset.url = "";
+    }
+
+    imageElement.onload = null;
+    imageElement.onerror = null;
+    imageElement.removeAttribute("src");
+    imageElement.style.display = "none";
+
+    placeholder.style.display = "block";
+    placeholder.textContent = message;
+}
+
+// ==========================================
+// 10. LOAD CHILD PHOTO
+// ==========================================
+
+async function loadPhoto(childId, imageElement, placeholder) {
+
+    resetPhoto(imageElement, placeholder, "Loading photo...");
+
+    try {
+
+        const response = await apiRequest(`/images/${childId}`);
+        const blob = await response.blob();
+
+        if (!blob.type.startsWith("image/")) {
+            throw new Error("The server did not return a valid image.");
+        }
+
+        const objectURL = URL.createObjectURL(blob);
+
+        imageElement.onload = () => {
+            placeholder.style.display = "none";
+            imageElement.style.display = "block";
+        };
+
+        imageElement.onerror = () => {
+            resetPhoto(imageElement, placeholder, "Unable to display this photo.");
+        };
+
+        imageElement.dataset.url = objectURL;
+        imageElement.src = objectURL;
+
+    } catch (error) {
+
+        console.error("Photo loading error:", error);
+
+        const message = error.status === 404
+            ? "No photo uploaded for this report."
+            : error.message;
+
+        resetPhoto(imageElement, placeholder, message);
+
+    }
+}
+
+// ==========================================
+// 11. DISPLAY REPORT DETAILS
+// ==========================================
+
+function renderDetails(report) {
+
+    return `
+        <strong>Report ID:</strong>
+        ${escapeHTML(report.id)}
+        <br>
+
+        <strong>Name:</strong>
+        ${escapeHTML(report.child_name)}
+        <br>
+
+        <strong>Age:</strong>
+        ${escapeHTML(report.age)}
+        <br>
+
+        <strong>Gender:</strong>
+        ${escapeHTML(report.gender)}
+        <br>
+
+        <strong>Location:</strong>
+        ${escapeHTML(report.last_seen_location)}
+        <br>
+
+        <strong>Report Type:</strong>
+        ${escapeHTML(report.report_type)}
+        <br>
+
+        <strong>Date:</strong>
+        ${escapeHTML(report.missing_date)}
+        <br>
+
+        <strong>Description:</strong>
+        ${escapeHTML(report.description || "Not provided")}
+    `;
+}
+
+// ==========================================
+// 12. COMPARE SELECTED REPORTS
+// ==========================================
+
+async function compareReports() {
+
+    hideMessage();
+
+    const missingId = missingSelect.value;
+    const foundId = foundSelect.value;
+
+    if (!missingId || !foundId) {
+        showMessage("Please select both Missing and Found reports.");
+        return;
+    }
+
+    if (missingId === foundId) {
+        showMessage("Please select two different reports.");
+        return;
+    }
+
+    clearComparison(false);
+
+    compareBtn.disabled = true;
+    compareBtn.textContent = "Loading reports...";
+
+    try {
+
+        const [missingResponse, foundResponse] = await Promise.all([
+            apiRequest(`/children/${missingId}`),
+            apiRequest(`/children/${foundId}`)
+        ]);
+
+        const missing = await missingResponse.json();
+        const found = await foundResponse.json();
+
+        const missingType = String(missing.report_type || "").toLowerCase();
+        const foundType = String(found.report_type || "").toLowerCase();
+
+        const missingStatus = String(missing.status || "").toLowerCase();
+        const foundStatus = String(found.status || "").toLowerCase();
+
+        if (
+            missingType !== "missing" ||
+            foundType !== "found" ||
+            missingStatus !== "missing" ||
+            foundStatus !== "found"
+        ) {
+            throw new Error("Please select active Missing and Found reports.");
+        }
+
+        document.getElementById("missingDetails").innerHTML =
+            renderDetails(missing);
+
+        document.getElementById("foundDetails").innerHTML =
+            renderDetails(found);
+
+        comparedMissingId = Number(missingId);
+        comparedFoundId = Number(foundId);
+
+        await Promise.all([
+            loadPhoto(
+                missingId,
+                document.getElementById("missingPhoto"),
+                document.getElementById("missingPlaceholder")
+            ),
+            loadPhoto(
+                foundId,
+                document.getElementById("foundPhoto"),
+                document.getElementById("foundPlaceholder")
+            )
+        ]);
+
+        showMessage(
+            "Reports loaded successfully. Please complete the manual review.",
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("Comparison error:", error);
+
+        clearComparison(false);
+        showMessage(error.message);
+
+    } finally {
+
+        compareBtn.disabled = false;
+        compareBtn.textContent = "Compare Selected Reports →";
+
+    }
+}
+
+// ==========================================
+// 13. RESET REVIEW DECISION
+// ==========================================
+
+function resetDecision() {
+
+    selectedDecision = "";
+
+    document.querySelectorAll(".review-option").forEach(button => {
+        button.classList.remove("active");
+    });
+
+}
+
+// ==========================================
+// 14. SELECT REVIEW DECISION
+// ==========================================
+
+document.querySelectorAll(".review-option").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".review-option").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        selectedDecision = button.dataset.value;
+
+    });
+
+});
+
+// ==========================================
+// 15. CLEAR COMPARISON
+// ==========================================
+
+function clearComparison(showNotice = true) {
+
+    comparedMissingId = null;
+    comparedFoundId = null;
+
+    document.getElementById("missingDetails").textContent =
+        "Report details will appear here.";
+
+    document.getElementById("foundDetails").textContent =
+        "Report details will appear here.";
+
+    resetPhoto(
+        document.getElementById("missingPhoto"),
+        document.getElementById("missingPlaceholder"),
+        "Select a Missing report"
+    );
+
+    resetPhoto(
+        document.getElementById("foundPhoto"),
+        document.getElementById("foundPlaceholder"),
+        "Select a Found report"
+    );
+
+    resetDecision();
+
+    if (showNotice) {
+        hideMessage();
+    }
+
+}
+
+// ==========================================
+// 16. BUTTON EVENTS
+// ==========================================
+
+compareBtn.addEventListener("click", compareReports);
+
+clearBtn.addEventListener("click", clearComparison);
+
+// ==========================================
+// 17. RESET WHEN SELECTION CHANGES
+// ==========================================
+
+missingSelect.addEventListener("change", () => {
+    clearComparison();
+});
+
+foundSelect.addEventListener("change", () => {
+    clearComparison();
+});
+
+// ==========================================
+// 18. SAVE REVIEW TO MYSQL
+// ==========================================
+
+async function saveReview() {
+
+    hideMessage();
+
+    const missingId = missingSelect.value;
+    const foundId = foundSelect.value;
+
+    const notes = document.getElementById("reviewNotes").value.trim();
+
+    if (!missingId || !foundId) {
+        showMessage("Please select both Missing and Found reports.");
+        return;
+    }
+
+    if (
+        Number(missingId) !== comparedMissingId ||
+        Number(foundId) !== comparedFoundId
+    ) {
+        showMessage("Please compare the currently selected reports before saving.");
+        return;
+    }
+
+    if (!selectedDecision) {
+        showMessage("Please select a review decision.");
+        return;
+    }
+
+    if (notes.length < 3) {
+        showMessage("Please enter review notes with at least 3 characters.");
+        return;
+    }
+
+    if (notes.length > 2000) {
+        showMessage("Review notes cannot exceed 2000 characters.");
+        return;
+    }
+
+    saveReviewBtn.disabled = true;
+    saveReviewBtn.textContent = "Saving Review...";
+
+    try {
+
+        const reviewData = {
+            missing_child_id: Number(missingId),
+            found_child_id: Number(foundId),
+            decision: selectedDecision,
+            review_notes: notes
+        };
+
+        const response = await apiRequest("/photo-reviews/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(reviewData)
+        });
+
+        const data = await response.json();
+
+        showMessage(
+            `Review saved successfully! Review ID: ${data.id}. Decision: ${data.decision}.`,
+            "success"
+        );
+
+        document.getElementById("reviewNotes").value = "";
+        resetDecision();
+
+        console.log("Saved photo review:", data);
+
+    } catch (error) {
+
+        console.error("Save review error:", error);
+        showMessage(error.message);
+
+    } finally {
+
+        saveReviewBtn.disabled = false;
+        saveReviewBtn.textContent = "Save Review Decision";
+
+    }
+
+}
+
+// ==========================================
+// 19. SAVE BUTTON EVENT
+// ==========================================
+
+saveReviewBtn.addEventListener("click", saveReview);
+
+// ==========================================
+// 20. CLEANUP IMAGE URLS
+// ==========================================
+
+window.addEventListener("beforeunload", () => {
+
+    ["missingPhoto", "foundPhoto"].forEach(id => {
+
+        const image = document.getElementById(id);
+
+        if (image.dataset.url) {
+            URL.revokeObjectURL(image.dataset.url);
+        }
+
+    });
+
+});
+
+// ==========================================
+// 21. LOGOUT
+// ==========================================
+
+document.getElementById("logoutLink").addEventListener("click", event => {
+
+    event.preventDefault();
+
+    localStorage.removeItem("access_token");
+    sessionStorage.removeItem("access_token");
+
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+});
+
+// ==========================================
+// 22. START PAGE
+// ==========================================
+
+loadReports();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildSafe | Search Children</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fc;
+            color: #17233c;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #101d35;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            margin: 0 0 38px 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #55b7ff;
+        }
+
+        .nav-title {
+            color: #8fa3c3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 12px 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: #c8d4e8;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #203b61;
+            color: white;
+        }
+
+        .nav-links a.active {
+            border-left: 4px solid #55b7ff;
+        }
+
+        .logout {
+            margin-top: auto;
+            padding-top: 35px;
+        }
+
+        .logout button {
+            width: 100%;
+            border: none;
+            background: #263a58;
+            color: white;
+            padding: 13px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout button:hover {
+            background: #d94848;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .breadcrumb {
+            color: #7b879b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .page-title {
+            font-size: 27px;
+            font-weight: 750;
+            color: #152542;
+        }
+
+        .secure-badge {
+            background: #e5f8ee;
+            color: #16834c;
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #163d70, #267cc0);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(25, 75, 130, 0.12);
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #dcecff;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* SEARCH */
+        .search-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px rgba(20, 40, 80, 0.05);
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #8290a5;
+            font-size: 13px;
+            margin-bottom: 19px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 16px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #2684d4;
+            box-shadow: 0 0 0 3px rgba(38, 132, 212, 0.10);
+        }
+
+        .btn {
+            border: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-btn {
+            background: #176fc0;
+            color: white;
+        }
+
+        .search-btn:hover {
+            background: #10599d;
+        }
+
+        .reset-btn {
+            background: #edf1f7;
+            color: #43516a;
+        }
+
+        .reset-btn:hover {
+            background: #dce4ef;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* RESULTS */
+        .results-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(20, 40, 80, 0.05);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .results-header h2 {
+            font-size: 19px;
+        }
+
+        .record-count {
+            background: #eaf3ff;
+            color: #176fc0;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table-label {
+            color: #8b97a9;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e6ebf2;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+
+        thead {
+            background: #f3f6fb;
+        }
+
+        th {
+            padding: 17px 16px;
+            text-align: left;
+            color: #52627a;
+            font-size: 12px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 16px;
+            border-top: 1px solid #edf0f5;
+            font-size: 13px;
+            color: #46546b;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .report-id {
+            color: #176fc0;
+            font-weight: 750;
+        }
+
+        .child-name {
+            color: #192d4b;
+            font-weight: 750;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .status-missing {
+            background: #fff0ed;
+            color: #d34c3e;
+        }
+
+        .status-found {
+            background: #e7f8ee;
+            color: #16834c;
+        }
+
+        .details-link {
+            display: inline-block;
+            text-decoration: none;
+            background: #eaf3ff;
+            color: #176fc0;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 750;
+            transition: 0.2s;
+        }
+
+        .details-link:hover {
+            background: #176fc0;
+            color: white;
+        }
+
+        /* EMPTY / LOADING / ERROR */
+        .message-row td {
+            text-align: center;
+            padding: 35px 15px;
+            color: #8390a3;
+            white-space: normal;
+            font-size: 14px;
+        }
+
+        .message-icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            color: #8a96a8;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: #176fc0;
+            color: white;
+            padding: 9px 12px;
+            border-radius: 7px;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .sidebar.open {
+                display: flex;
+            }
+
+            .main {
+                padding: 17px;
+            }
+
+            .menu-toggle {
+                display: inline-block;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
+
+            .search-form {
+                flex-wrap: wrap;
+            }
+
+            .search-input {
+                flex-basis: 100%;
+            }
+
+            .search-form .btn {
+                flex: 1;
+            }
+
+            .search-card,
+            .results-card {
+                padding: 18px;
+            }
+
+            .results-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .secure-badge {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">Child<span>Safe</span></div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="report.html">＋ Report a Child</a>
+            <a href="my-reports.html">▤ My Reports</a>
+            <a href="search.html" class="active">⌕ Search Children</a>
+            <a href="profile.html">♙ My Profile</a>
+        </nav>
+
+        <div class="logout">
+            <button onclick="logout()">↪ Logout</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <div class="breadcrumb">Dashboard / Search Children</div>
+                <h1 class="page-title">Search Children</h1>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <div class="secure-badge">🔒 Secure Search</div>
+            </div>
+
+        </div>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h2>Find a Child. Help Bring Them Home. 💙</h2>
+            <p>
+                Search reported children by name and review matching report details.
+                Every search can help bring families closer together.
+            </p>
+        </section>
+
+        <!-- SEARCH FORM -->
+        <section class="search-card">
+
+            <h2 class="section-heading">🔍 Search Reported Children</h2>
+
+            <p class="section-description">
+                Enter at least two characters of the child's name.
+            </p>
+
+            <form class="search-form" id="searchForm">
+
+                <input
+                    type="text"
+                    id="searchName"
+                    class="search-input"
+                    placeholder="Enter child's name..."
+                    minlength="2"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="btn search-btn" id="searchButton">
+                    ⌕ Search
+                </button>
+
+                <button type="button" class="btn reset-btn" id="resetSearch">
+                    Reset
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- RESULTS -->
+        <section class="results-card">
+
+            <div class="results-header">
+                <h2>Search Results</h2>
+                <span class="record-count" id="recordCount">0 Records</span>
+            </div>
+
+            <div class="table-label">CHILD RECORDS</div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Child Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Last Seen Location</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="searchResults">
+
+                        <tr class="message-row">
+                            <td colspan="7">
+                                <span class="message-icon">📋</span>
+                                Search for a child's name to display matching reports.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="footer-note">
+                On smaller screens, scroll horizontally to see every detail in the same row.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const API_URL = "http://127.0.0.1:8000";
+
+    const searchForm = document.getElementById("searchForm");
+    const searchName = document.getElementById("searchName");
+    const searchButton = document.getElementById("searchButton");
+    const resetButton = document.getElementById("resetSearch");
+    const searchResults = document.getElementById("searchResults");
+    const recordCount = document.getElementById("recordCount");
+
+    // GET TOKEN
+    function getToken() {
+        return localStorage.getItem("access_token") ||
+               sessionStorage.getItem("access_token");
+    }
+
+    // HTML ESCAPE
+    function escapeHTML(value) {
+        return String(value ?? "-").replace(/[&<>"']/g, function(char) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            };
+
+            return entities[char];
+        });
+    }
+
+    // DISPLAY MESSAGE
+    function showMessage(message, icon = "📋") {
+        searchResults.innerHTML = `
+            <tr class="message-row">
+                <td colspan="7">
+                    <span class="message-icon">${icon}</span>
+                    ${escapeHTML(message)}
+                </td>
+            </tr>
+        `;
+
+        recordCount.textContent = "0 Records";
+    }
+
+    // DISPLAY CHILD RECORDS IN TABLE
+    function displayResults(children) {
+
+        searchResults.innerHTML = "";
+
+        if (!Array.isArray(children) || children.length === 0) {
+            showMessage("No matching reports found. Try another child's name.");
+            return;
+        }
+
+        recordCount.textContent =
+            `${children.length} ${children.length === 1 ? "Record" : "Records"}`;
+
+        children.forEach(child => {
+
+            const status = String(child.status || "Unknown");
+            const statusClass =
+                status.toLowerCase() === "found"
+                    ? "status-found"
+                    : status.toLowerCase() === "missing"
+                        ? "status-missing"
+                        : "";
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td class="report-id">#${escapeHTML(child.id)}</td>
+
+                <td class="child-name">
+                    ${escapeHTML(child.child_name)}
+                </td>
+
+                <td>${escapeHTML(child.age)}</td>
+
+                <td>${escapeHTML(child.gender)}</td>
+
+                <td>${escapeHTML(child.last_seen_location)}</td>
+
+                <td>
+                    <span class="status ${statusClass}">
+                        ${escapeHTML(status)}
+                    </span>
+                </td>
+
+                <td>
+                    <a
+                        class="details-link"
+                        href="child-details.html?id=${encodeURIComponent(child.id)}"
+                    >
+                        View Details →
+                    </a>
+                </td>
+            `;
+
+            searchResults.appendChild(row);
+        });
+    }
+
+    // SEARCH CHILDREN
+    async function searchChildren(name) {
+
+        const token = getToken();
+
+        if (!token) {
+            alert("Please login to search children.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (name.length < 2) {
+            showMessage("Please enter at least two characters.", "⚠️");
+            return;
+        }
+
+        searchButton.disabled = true;
+        searchButton.textContent = "Searching...";
+
+        showMessage("Searching child records. Please wait...", "🔄");
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/children/search?name=${encodeURIComponent(name)}`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    }
+                }
+            );
+
+            if (response.status === 401) {
+                localStorage.removeItem("access_token");
+                sessionStorage.removeItem("access_token");
+
+                alert("Your session has expired. Please login again.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            if (!response.ok) {
+                let errorMessage = "Unable to search children.";
+
+                try {
+                    const errorData = await response.json();
+                    errorMessage = errorData.detail || errorMessage;
+                } catch (error) {
+                    // Keep the default error message.
+                }
+
+                throw new Error(errorMessage);
+            }
+
+            const data = await response.json();
+
+            displayResults(data);
+
+        } catch (error) {
+
+            console.error("Search error:", error);
+
+            showMessage(error.message || "Something went wrong. Please try again.", "⚠️");
+
+        } finally {
+
+            searchButton.disabled = false;
+            searchButton.textContent = "⌕ Search";
+        }
+    }
+
+    // SEARCH BUTTON
+    searchForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = searchName.value.trim();
+
+        if (name.length < 2) {
+            showMessage("Please enter at least two characters.", "⚠️");
+            searchName.focus();
+            return;
+        }
+
+        searchChildren(name);
+    });
+
+    // RESET BUTTON
+    resetButton.addEventListener("click", function() {
+
+        searchName.value = "";
+
+        showMessage("Search for a child's name to display matching reports.");
+
+        searchName.focus();
+    });
+
+    // MOBILE MENU
+    function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    // LOGOUT
+    function logout() {
+        localStorage.removeItem("access_token");
+        sessionStorage.removeItem("access_token");
+
+        window.location.href = "login.html";
+    }
+
+    // CHECK LOGIN
+    if (!getToken()) {
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

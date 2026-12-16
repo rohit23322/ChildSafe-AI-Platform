@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChildSafe - My Messages</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fb;
+    color: #1e293b;
+}
+
+header {
+    background: #102a43;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 { color: #fff; }
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout {
+    background: #ef4444;
+    color: white;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.heading {
+    margin-bottom: 20px;
+}
+
+.heading p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.message-list {
+    display: grid;
+    gap: 15px;
+}
+
+.message-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.message-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.message-top h3 { color: #102a43; }
+
+.badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.unread {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.message-text {
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.view-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.reply-btn {
+    background: #0f766e;
+    color: white;
+}
+
+#conversation {
+    margin-top: 25px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    display: none;
+}
+
+.chat-message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 9px;
+    background: #f1f5f9;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.chat-message.mine {
+    background: #dbeafe;
+    margin-left: 12%;
+}
+
+.chat-message.admin {
+    margin-right: 12%;
+}
+
+.chat-message small {
+    display: block;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.reply-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+textarea {
+    flex: 1;
+    min-height: 75px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+.send-btn {
+    background: #0f766e;
+    color: white;
+    align-self: flex-end;
+}
+
+#status {
+    margin: 15px 0;
+    color: #475569;
+}
+
+.empty {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>ChildSafe | My Messages</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>My Messages</h1>
+        <p>Messages and updates from the ChildSafe administration team.</p>
+    </div>
+
+    <p id="status">Loading messages...</p>
+    <div id="messageList" class="message-list"></div>
+
+    <section id="conversation">
+        <h2 id="conversationTitle">Conversation</h2>
+        <div id="chatMessages"></div>
+
+        <div class="reply-area">
+            <textarea id="replyText" maxlength="2000"
+                placeholder="Write your reply to Admin..."></textarea>
+            <button class="send-btn" onclick="sendReply()">Send</button>
+        </div>
+    </section>
+
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8000";
+
+const token =
+    localStorage.getItem("access_token") ||
+    sessionStorage.getItem("access_token");
+
+let selectedChildId = null;
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function logout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("access_token");
+    sessionStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+async function apiRequest(url, options = {}) {
+    const response = await fetch(API_URL + url, {
+        ...options,
+        headers: {
+            "Authorization": "Bearer " + token,
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.detail || "Request failed: " + response.status);
+    }
+
+    return data;
+}
+
+async function loadMessages() {
+    const list = document.getElementById("messageList");
+    const status = document.getElementById("status");
+
+    try {
+        if (!token) {
+            throw new Error("Please log in first.");
+        }
+
+        const data = await apiRequest("/messages/inbox");
+        const messages = Array.isArray(data) ? data : (data.messages || []);
+
+        list.innerHTML = "";
+
+        if (messages.length === 0) {
+            status.textContent = "";
+            list.innerHTML =
+                '<div class="empty">You have no messages from Admin yet.</div>';
+            return;
+        }
+
+        status.textContent = messages.length + " message(s) received.";
+
+        messages.forEach(message => {
+            const card = document.createElement("div");
+            card.className = "message-card";
+
+            const isUnread = !message.is_read;
+
+            card.innerHTML = `
+                <div class="message-top">
+                    <h3>${escapeHTML(message.child_name || "Child Report")}</h3>
+                    <span class="badge ${isUnread ? "unread" : ""}">
+                        ${isUnread ? "Unread" : "Read"}
+                    </span>
+                </div>
+
+                <p class="message-text">${escapeHTML(message.message)}</p>
+
+                <p class="meta">
+                    From: ${escapeHTML(message.sender_name || "ChildSafe Admin")}
+                    <br>
+                    Received: ${escapeHTML(message.created_at || "Date unavailable")}
+                </p>
+
+                <div class="actions">
+                    <button class="view-btn"
+                        data-child-id="${Number(message.child_id)}"
+                        data-message-id="${Number(message.id)}">
+                        View Conversation
+                    </button>
+                </div>
+            `;
+
+            card.querySelector("button").addEventListener("click", () => {
+                openConversation(message.child_id, message.id);
+            });
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        status.textContent = error.message;
+    }
+}
+
+async function openConversation(childId, messageId) {
+    try {
+        selectedChildId = Number(childId);
+
+        const conversation = document.getElementById("conversation");
+        const chat = document.getElementById("chatMessages");
+
+        document.getElementById("conversationTitle").textContent =
+            "Conversation - Child Report #" + selectedChildId;
+
+        conversation.style.display = "block";
+        chat.innerHTML = "Loading conversation...";
+
+        const messages = await apiRequest(
+            "/messages/child/" + selectedChildId
+        );
+
+        const items = Array.isArray(messages)
+            ? messages
+            : (messages.messages || []);
+
+        chat.innerHTML = "";
+
+        if (!items.length) {
+            chat.textContent = "No conversation messages found.";
+        }
+
+        items.forEach(msg => {
+            const div = document.createElement("div");
+            const isMine = Number(msg.sender_id) !==
+                Number(items.find(m => Number(m.id) === Number(messageId))?.sender_id);
+
+            div.className = "chat-message " + (isMine ? "mine" : "admin");
+
+            div.innerHTML = `
+                <strong>${isMine ? "You" : "ChildSafe Admin"}</strong>
+                <p>${escapeHTML(msg.message)}</p>
+                <small>${escapeHTML(msg.created_at || "")}</small>
+            `;
+
+            chat.appendChild(div);
+        });
+
+        conversation.scrollIntoView({ behavior: "smooth" });
+
+        await apiRequest("/messages/" + messageId + "/read", {
+            method: "PUT"
+        });
+
+        loadMessages();
+
+    } catch (error) {
+        document.getElementById("chatMessages").textContent = error.message;
+    }
+}
+
+async function sendReply() {
+    const text = document.getElementById("replyText").value.trim();
+
+    if (!selectedChildId) {
+        alert("Open a conversation first.");
+        return;
+    }
+
+    if (text.length < 5) {
+        alert("Please enter at least 5 characters.");
+        return;
+    }
+
+    try {
+        await apiRequest(
+            "/messages/reply/" + selectedChildId +
+            "?message=" + encodeURIComponent(text),
+            { method: "POST" }
+        );
+
+        document.getElementById("replyText").value = "";
+        alert("Reply sent successfully!");
+
+        await openConversation(selectedChildId);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+loadMessages();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChildSafe | Photo Review History</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101d36;
+    --blue: #3978f6;
+    --text: #18243a;
+    --muted: #8793a7;
+    --border: #e8edf5;
+    --background: #f5f7fb;
+    --green: #15945b;
+    --red: #dc4545;
+    --orange: #b7791f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: var(--navy);
+    color: white;
+    padding: 28px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 43px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #438bff, #245bd7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand h2 span {
+    color: #66a0ff;
+}
+
+.menu-title {
+    font-size: 10px;
+    color: #8092b1;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    padding: 0 13px;
+    margin-bottom: 13px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #b7c5db;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    transition: .2s;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,.07);
+    color: white;
+}
+
+.sidebar a.active {
+    background: linear-gradient(100deg, #3978f6, #2866e5);
+    color: white;
+    box-shadow: 0 6px 18px rgba(57,120,246,.23);
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 20px;
+}
+
+.sidebar-bottom p {
+    font-size: 10px;
+    color: #8294b1;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h3 {
+    font-size: 14px;
+    color: #263b5e;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    background: #edf4ff;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.admin-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.admin-info span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 34px 4%;
+}
+
+/* PAGE HEADER */
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.breadcrumb span {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    letter-spacing: -.8px;
+    color: #172b4d;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    color: #8490a3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.admin-badge {
+    background: #edf4ff;
+    color: var(--blue);
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* MESSAGES */
+
+.message {
+    display: none;
+    padding: 14px 17px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.message.success {
+    display: block;
+    background: #eaf8f0;
+    color: var(--green);
+    border: 1px solid #ccebd8;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: var(--red);
+    border: 1px solid #f4d0d0;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 8px 30px rgba(25,45,80,.04);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.stat-icon.blue {
+    background: #edf4ff;
+    color: #3978f6;
+}
+
+.stat-icon.green {
+    background: #eaf8f0;
+    color: #15945b;
+}
+
+.stat-icon.orange {
+    background: #fff5e5;
+    color: #b7791f;
+}
+
+.stat-label {
+    color: #8a96a8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stat-value {
+    color: #1b2c49;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+/* PANEL */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(25,45,80,.045);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    color: #203453;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 21px;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 15px 13px 39px;
+    border: 1px solid #dfe6f0;
+    border-radius: 9px;
+    background: #fbfcfe;
+    outline: none;
+    font-size: 11px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    color: #94a3b8;
+}
+
+.toolbar select {
+    min-width: 185px;
+    padding: 12px;
+    border: 1px solid #dfe6f0;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: #40516c;
+    outline: none;
+    font-size: 11px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--blue);
+}
+
+.btn {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #4386ff, #2867e8);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(57,120,246,.2);
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f7f9fc;
+}
+
+th {
+    color: #78869b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    padding: 16px 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 16px 14px;
+    font-size: 11px;
+    color: #596980;
+    border-bottom: 1px solid #eff2f7;
+    vertical-align: top;
+    line-height: 1.7;
+}
+
+tbody tr:hover {
+    background: #fafcff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.review-id {
+    color: #2867e8;
+    font-weight: 800;
+}
+
+.report-id {
+    color: #40516c;
+    font-weight: 700;
+}
+
+.decision {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.decision.possible {
+    background: #eaf8f0;
+    color: #15945b;
+}
+
+.decision.not-match {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
+.decision.further {
+    background: #fff5e5;
+    color: #a16b0d;
+}
+
+.notes {
+    max-width: 230px;
+    overflow-wrap: anywhere;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 55px 15px;
+    color: #8995a7;
+}
+
+.empty-state-icon {
+    font-size: 37px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: #40516c;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    color: #94a0b1;
+    font-size: 10px;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #a0aabc;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .sidebar {
+        width: 220px;
+    }
+}
+
+@media(max-width: 750px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 17px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar a {
+        display: inline-flex;
+        margin-right: 4px;
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    .container {
+        padding: 24px 16px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+    }
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .toolbar select,
+    .toolbar button {
+        width: 100%;
+    }
+}
+
+@media(max-width: 430px) {
+    .admin-info {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <h2>Child<span>Safe</span></h2>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="admin.html">
+            <span class="nav-icon">▦</span>
+            Dashboard
+        </a>
+
+        <a href="admin-children.html">
+            <span class="nav-icon">👶</span>
+            All Children
+        </a>
+
+        <a href="admin-users.html">
+            <span class="nav-icon">👥</span>
+            Manage Users
+        </a>
+
+        <a href="photo-review.html">
+            <span class="nav-icon">📸</span>
+            Photo Review
+        </a>
+
+        <a href="photo-review-history.html" class="active">
+            <span class="nav-icon">📋</span>
+            Photo Review History
+        </a>
+
+        <div class="menu-title" style="margin-top:30px;">OTHER</div>
+
+        <a href="index.html">
+            <span class="nav-icon">⌂</span>
+            Visit Website
+        </a>
+
+        <a href="#" id="logoutLink">
+            <span class="nav-icon">↪</span>
+            Logout
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>ChildSafe Admin Panel<br>Together for a Safer Tomorrow ❤️</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <h3>Photo Review Management</h3>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="container">
+
+            <!-- HEADER -->
+
+            <section class="page-heading">
+
+                <div>
+                    <div class="breadcrumb">
+                        Dashboard / Photo Review / <span>Review History</span>
+                    </div>
+
+                    <h1>Photo Review History</h1>
+
+                    <p>
+                        View and monitor previously saved Missing and Found
+                        report review decisions.
+                    </p>
+                </div>
+
+                <div class="admin-badge">
+                    🛡️ ADMINISTRATOR PANEL
+                </div>
+
+            </section>
+
+            <div id="pageMessage" class="message" role="status" aria-live="polite"></div>
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL REVIEWS</span>
+                        <div class="stat-icon blue">📋</div>
+                    </div>
+                    <div class="stat-value" id="totalReviews">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">POSSIBLE MATCHES</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <div class="stat-value" id="possibleMatches">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">NEEDS FURTHER REVIEW</span>
+                        <div class="stat-icon orange">🔍</div>
+                    </div>
+                    <div class="stat-value" id="furtherReviews">0</div>
+                </div>
+
+            </section>
+
+            <!-- HISTORY TABLE -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2>Review Records</h2>
+                        <p>All saved admin photo review decisions.</p>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span class="search-icon">⌕</span>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search review ID or report ID..."
+                            aria-label="Search review history"
+                        >
+                    </div>
+
+                    <select id="decisionFilter" aria-label="Filter by decision">
+                        <option value="">All Decisions</option>
+                        <option value="Possible Match">Possible Match</option>
+                        <option value="Not a Match">Not a Match</option>
+                        <option value="Needs Further Review">Needs Further Review</option>
+                    </select>
+
+                    <button class="btn btn-primary" id="refreshBtn" type="button">
+                        ↻ Refresh History
+                    </button>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>REVIEW ID</th>
+                                <th>MISSING REPORT</th>
+                                <th>FOUND REPORT</th>
+                                <th>DECISION</th>
+                                <th>REVIEW NOTES</th>
+                                <th>REVIEWER</th>
+                                <th>DATE & TIME</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+
+                            <tr>
+                                <td colspan="7">
+                                    <div class="empty-state">
+                                        <div class="empty-state-icon">⏳</div>
+                                        <h3>Loading review history...</h3>
+                                        <p>Please wait while records are retrieved.</p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Loading records...</span>
+                    <span>ChildSafe Admin Records</span>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                © 2026 ChildSafe. Together for a Safer Tomorrow.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const API = "http://127.0.0.1:8000";
+
+const token =
+    localStorage.getItem("access_token") ||
+    sessionStorage.getItem("access_token");
+
+const historyTable = document.getElementById("historyTable");
+const pageMessage = document.getElementById("pageMessage");
+
+const searchInput = document.getElementById("searchInput");
+const decisionFilter = document.getElementById("decisionFilter");
+const refreshBtn = document.getElementById("refreshBtn");
+
+let allReviews = [];
+
+// MESSAGE
+
+function showMessage(message, type = "error") {
+    pageMessage.textContent = message;
+    pageMessage.className = "message " + type;
+    pageMessage.style.display = "block";
+}
+
+function hideMessage() {
+    pageMessage.textContent = "";
+    pageMessage.className = "message";
+    pageMessage.style.display = "none";
+}
+
+// SAFE HTML
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// API REQUEST
+
+async function apiRequest(url) {
+
+    if (!token) {
+        throw new Error("Please log in using your admin account.");
+    }
+
+    const response = await fetch(API + url, {
+        method: "GET",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    if (response.status === 401) {
+        localStorage.removeItem("access_token");
+        sessionStorage.removeItem("access_token");
+        window.location.href = "login.html";
+        throw new Error("Your session has expired. Please log in again.");
+    }
+
+    if (response.status === 403) {
+        throw new Error("Admin access is required.");
+    }
+
+    if (!response.ok) {
+        let detail = "Unable to load review history.";
+
+        try {
+            const data = await response.json();
+            detail = data.detail || detail;
+        } catch {}
+
+        throw new Error(detail);
+    }
+
+    return response;
+}
+
+// DATE FORMAT
+
+function formatDate(value) {
+
+    if (!value) {
+        return "Not available";
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return date.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+// DECISION BADGE
+
+function decisionBadge(decision) {
+
+    let className = "further";
+
+    if (decision === "Possible Match") {
+        className = "possible";
+    } else if (decision === "Not a Match") {
+        className = "not-match";
+    }
+
+    return `
+        <span class="decision ${className}">
+            ${escapeHTML(decision)}
+        </span>
+    `;
+}
+
+// UPDATE STATISTICS
+
+function updateStatistics(reviews) {
+
+    const possible = reviews.filter(
+        review => review.decision === "Possible Match"
+    ).length;
+
+    const further = reviews.filter(
+        review => review.decision === "Needs Further Review"
+    ).length;
+
+    document.getElementById("totalReviews").textContent = reviews.length;
+    document.getElementById("possibleMatches").textContent = possible;
+    document.getElementById("furtherReviews").textContent = further;
+}
+
+// RENDER TABLE
+
+function renderHistory(reviews) {
+
+    if (!reviews.length) {
+
+        historyTable.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No review records found</h3>
+                        <p>There are no records matching your search or filter.</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("recordCount").textContent = "0 records found";
+        return;
+    }
+
+    historyTable.innerHTML = reviews.map(review => `
+
+        <tr>
+
+            <td>
+                <span class="review-id">#${escapeHTML(review.id)}</span>
+            </td>
+
+            <td>
+                <span class="report-id">#${escapeHTML(review.missing_child_id)}</span>
+            </td>
+
+            <td>
+                <span class="report-id">#${escapeHTML(review.found_child_id)}</span>
+            </td>
+
+            <td>
+                ${decisionBadge(review.decision)}
+            </td>
+
+            <td>
+                <div class="notes">
+                    ${escapeHTML(review.review_notes || "No notes provided")}
+                </div>
+            </td>
+
+            <td>
+                Admin #${escapeHTML(review.reviewed_by)}
+            </td>
+
+            <td>
+                ${escapeHTML(formatDate(review.created_at))}
+            </td>
+
+        </tr>
+
+    `).join("");
+
+    document.getElementById("recordCount").textContent =
+        `${reviews.length} record(s) displayed`;
+}
+
+// SEARCH AND FILTER
+
+function filterHistory() {
+
+    const search = searchInput.value.trim().toLowerCase();
+    const decision = decisionFilter.value;
+
+    const filtered = allReviews.filter(review => {
+
+        const searchableText = [
+            review.id,
+            review.missing_child_id,
+            review.found_child_id,
+            review.reviewed_by
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(search);
+
+        const matchesDecision =
+            !decision || review.decision === decision;
+
+        return matchesSearch && matchesDecision;
+
+    });
+
+    renderHistory(filtered);
+}
+
+// LOAD HISTORY
+
+async function loadHistory() {
+
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "Loading...";
+
+    try {
+
+        const response = await apiRequest("/photo-reviews/history");
+        const data = await response.json();
+
+        if (!Array.isArray(data.reviews)) {
+            throw new Error("Invalid history response from server.");
+        }
+
+        allReviews = data.reviews;
+
+        updateStatistics(allReviews);
+        filterHistory();
+
+        showMessage(
+            `Review history loaded successfully. ${allReviews.length} record(s) found.`,
+            "success"
+        );
+
+    } catch (error) {
+
+        console.error("History loading error:", error);
+
+        historyTable.innerHTML = `
+            <tr>
+                <td colspan="7">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⚠️</div>
+                        <h3>Unable to load history</h3>
+                        <p>${escapeHTML(error.message)}</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("recordCount").textContent =
+            "Unable to retrieve records";
+
+        showMessage(error.message);
+
+    } finally {
+
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "↻ Refresh History";
+
+    }
+}
+
+// EVENTS
+
+searchInput.addEventListener("input", filterHistory);
+decisionFilter.addEventListener("change", filterHistory);
+
+refreshBtn.addEventListener("click", loadHistory);
+
+// LOGOUT
+
+document.getElementById("logoutLink").addEventListener("click", event => {
+
+    event.preventDefault();
+
+    localStorage.removeItem("access_token");
+    sessionStorage.removeItem("access_token");
+
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+});
+
+// START
+
+loadHistory();
+
+</script>
+
+</body>
+</html>

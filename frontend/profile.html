@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | ChildSafe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .dashboard-layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #101d35;
+            color: white;
+            padding: 28px 18px;
+            min-height: 100vh;
+        }
+
+        .sidebar h2 {
+            font-size: 27px;
+            margin: 0 0 40px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar h2 span {
+            color: #45a3ff;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .sidebar-nav a {
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Main content */
+        .dashboard-main {
+            flex: 1;
+            padding: 35px 45px;
+            min-width: 0;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 29px;
+            margin: 0 0 8px;
+            color: #172554;
+        }
+
+        .page-header p {
+            color: #64748b;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .profile-container {
+            max-width: 950px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* Profile card */
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px 22px;
+            text-align: center;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e8edf5;
+        }
+
+        .profile-avatar {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 42px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .profile-card h2 {
+            margin: 0 0 7px;
+            font-size: 20px;
+            color: #172554;
+        }
+
+        .profile-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .account-badge {
+            display: inline-block;
+            margin-top: 18px;
+            background: #eaf2ff;
+            color: #2563eb;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .profile-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 12px;
+            line-height: 1.7;
+            color: #64748b;
+        }
+
+        /* Form card */
+        .profile-form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 22px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e8edf5;
+        }
+
+        .form-heading {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .form-heading h2 {
+            margin: 0 0 7px;
+            color: #172554;
+            font-size: 20px;
+        }
+
+        .form-heading p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 15px 0 43px;
+            border: 1px solid #dbe3ef;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfdff;
+            font-size: 14px;
+            color: #1e293b;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-group input:disabled {
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 7px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .update-btn {
+            width: 100%;
+            height: 49px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+        }
+
+        #profileMessage {
+            margin-top: 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .dashboard-main {
+                padding: 25px 20px;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 18px;
+            }
+
+            .sidebar-nav {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-nav a {
+                font-size: 12px;
+                padding: 11px;
+            }
+
+            .dashboard-main {
+                padding: 22px 15px;
+            }
+
+            .profile-form-card {
+                padding: 22px 17px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Child<span>Safe</span></h2>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="report.html">＋ Report Missing Child</a>
+            <a href="my-reports.html">▤ My Reports</a>
+            <a href="search.html">⌕ Search Children</a>
+            <a href="profile.html" class="active">♙ My Profile</a>
+            <a href="#" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <div class="page-header">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and account details.</p>
+        </div>
+
+        <div class="profile-container">
+
+            <!-- Profile Information -->
+            <section class="profile-card">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <h2 id="profileDisplayName">Your Profile</h2>
+                <p id="profileDisplayEmail">Your email address</p>
+
+                <span class="account-badge">✓ Active Account</span>
+
+                <div class="profile-note">
+                    <strong>Account Security</strong>
+                    <br>
+                    Keep your account information accurate so you can manage your ChildSafe reports.
+                </div>
+
+            </section>
+
+            <!-- Edit Profile Form -->
+            <section class="profile-form-card">
+
+                <div class="form-heading">
+                    <h2>Personal Information</h2>
+                    <p>Update your name and registered email address.</p>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <div class="input-wrapper">
+                            <span>👤</span>
+                            <input
+                                type="text"
+                                id="profileName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <span>✉️</span>
+                            <input
+                                type="email"
+                                id="profileEmail"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <small class="form-hint">
+                            Use an email address you can access.
+                        </small>
+                    </div>
+
+                    <button type="submit" class="update-btn">
+                        Save Profile Changes
+                    </button>
+
+                    <p id="profileMessage" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    // Update the profile preview when the user types.
+    const nameInput = document.getElementById("profileName");
+    const emailInput = document.getElementById("profileEmail");
+
+    function updateProfilePreview() {
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+
+        document.getElementById("profileDisplayName").textContent =
+            name || "Your Profile";
+
+        document.getElementById("profileDisplayEmail").textContent =
+            email || "Your email address";
+
+        document.getElementById("profileAvatar").textContent =
+            name ? name.charAt(0).toUpperCase() : "U";
+    }
+
+    nameInput.addEventListener("input", updateProfilePreview);
+    emailInput.addEventListener("input", updateProfilePreview);
+</script>
+
+</body>
+</html>

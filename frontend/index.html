@@ -1,0 +1,1533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ChildSafe helps communities report missing children, discover available reports and support responsible family reunification.">
+<meta name="theme-color" content="#07162d">
+
+<title>ChildSafe — Every Child Deserves to Be Safe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #07162d;
+    --navy2: #0d2342;
+    --blue: #4778ff;
+    --cyan: #65d7ef;
+    --ink: #14233d;
+    --muted: #71809a;
+    --line: #e7edf6;
+    --white: #ffffff;
+    --green: #25b887;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--ink);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 88%);
+    margin: auto;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    height: 82px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7,22,45,.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    display: flex;
+    align-items: center;
+}
+
+.nav-inner {
+    width: min(1240px,90%);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font: 800 23px Manrope,sans-serif;
+    letter-spacing: -1px;
+}
+
+.logo-mark {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 22px;
+    background: linear-gradient(145deg,#79a4ff,#315be9);
+    box-shadow: inset 0 2px 4px #ffffff70,
+                0 8px 24px #3268ef70;
+    transform: rotate(-5deg);
+}
+
+.logo span {
+    color: #75dff2;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    color: #c4d0e5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a {
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-links .nav-cta {
+    padding: 12px 20px;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(135deg,#5d8cff,#435be9);
+    box-shadow: 0 9px 24px #365ee955;
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid #ffffff30;
+    background: #ffffff12;
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 76% 40%,#183e73 0,transparent 38%),
+        radial-gradient(ellipse at 8% 5%,#173968 0,transparent 35%),
+        linear-gradient(135deg,#07162d,#0b2040 58%,#102c52);
+
+    color: #fff;
+    padding: 100px 0 105px;
+    min-height: 660px;
+}
+
+.hero:before,
+.hero:after {
+    content: "";
+    position: absolute;
+    border: 1px solid #a7c6ff18;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.hero:before {
+    width: 650px;
+    height: 650px;
+    right: -170px;
+    top: -260px;
+}
+
+.hero:after {
+    width: 460px;
+    height: 460px;
+    right: -75px;
+    top: -160px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #9bbcff38;
+    background: #ffffff0d;
+    color: #bcd5ff;
+    padding: 10px 15px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 25px;
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    background: #69e0bd;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #69e0bd20;
+}
+
+.hero h1 {
+    font-size: clamp(42px,5.4vw,68px);
+    line-height: 1.08;
+    letter-spacing: -3.2px;
+    font-weight: 800;
+    max-width: 650px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#8fb4ff,#6fe0ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-copy {
+    max-width: 535px;
+    color: #bdcbe0;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform .25s,box-shadow .25s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(135deg,#6193ff,#4d5de9);
+    box-shadow: 0 12px 28px #315ee966,
+                inset 0 1px 0 #ffffff70;
+}
+
+.btn-glass {
+    color: #e8f0ff;
+    border: 1px solid #ffffff35;
+    background: #ffffff0c;
+    backdrop-filter: blur(10px);
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #9eafc9;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+.hero-note b {
+    color: #6ce0bb;
+    font-size: 16px;
+}
+
+/* ================= 3D SHIELD ================= */
+
+.visual-wrap {
+    height: 450px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+}
+
+.orbit {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid #9fc5ff28;
+    border-radius: 50%;
+    transform: rotateX(68deg) rotateZ(-22deg);
+    box-shadow: 0 0 0 35px #ffffff05,
+                0 0 0 70px #ffffff03;
+}
+
+.orbit:before,
+.orbit:after {
+    content: "";
+    position: absolute;
+    border: 1px dashed #8eb9ff35;
+    border-radius: 50%;
+    inset: 27px;
+}
+
+.orbit:after {
+    inset: 65px;
+}
+
+.shield-scene {
+    width: 290px;
+    height: 320px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform: rotateY(-12deg) rotateX(5deg);
+    filter: drop-shadow(0 35px 35px #0008);
+    animation: float 6s ease-in-out infinite;
+}
+
+.shield-back {
+    position: absolute;
+    width: 230px;
+    height: 260px;
+    background: linear-gradient(145deg,#a9d8ff,#4e7df4 48%,#1d3ca6);
+    clip-path: polygon(
+        50% 0,94% 16%,89% 62%,72% 85%,
+        50% 100%,28% 85%,11% 62%,6% 16%
+    );
+    transform: translate(12px,12px);
+    filter: blur(1px);
+    opacity: .65;
+}
+
+.shield {
+    position: absolute;
+    width: 220px;
+    height: 250px;
+    clip-path: polygon(
+        50% 0,94% 16%,89% 62%,72% 85%,
+        50% 100%,28% 85%,11% 62%,6% 16%
+    );
+    background: linear-gradient(
+        145deg,
+        #f5fbff 0%,
+        #9bc9ff 18%,
+        #4776ee 54%,
+        #172f8e 100%
+    );
+    display: grid;
+    place-items: center;
+    box-shadow: inset -16px -15px 25px #142c8d80,
+                inset 10px 8px 18px #ffffffb5;
+}
+
+.shield-inner {
+    width: 174px;
+    height: 201px;
+    clip-path: polygon(
+        50% 0,94% 16%,89% 62%,72% 85%,
+        50% 100%,28% 85%,11% 62%,6% 16%
+    );
+    background: linear-gradient(150deg,#4f8dff,#173aaf 70%);
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 25px #0b1f77;
+}
+
+.shield-symbol {
+    font-size: 76px;
+    color: white;
+    text-shadow: 0 8px 15px #001d68aa;
+    transform: translateY(-4px);
+}
+
+.glow {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: #397cff55;
+    filter: blur(55px);
+    z-index: -1;
+}
+
+.float-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 16px;
+    border: 1px solid #ffffff35;
+    background: linear-gradient(145deg,#ffffff24,#ffffff0b);
+    backdrop-filter: blur(16px);
+    border-radius: 15px;
+    box-shadow: 0 18px 45px #0003;
+    color: #fff;
+    animation: float 5s ease-in-out infinite;
+}
+
+.float-card.top {
+    top: 58px;
+    left: 0;
+}
+
+.float-card.bottom {
+    right: -4px;
+    bottom: 60px;
+    animation-delay: -2s;
+}
+
+.float-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#7daaff,#4264e8);
+    font-size: 18px;
+}
+
+.float-card strong {
+    display: block;
+    font-size: 11px;
+}
+
+.float-card small {
+    display: block;
+    color: #c1d1e9;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* ================= TRUST BAND ================= */
+
+.trust-band {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 25px 0;
+}
+
+.trust-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    color: #65748d;
+    font-size: 12px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.trust-item span {
+    color: #2bb68a;
+    font-size: 17px;
+}
+
+/* ================= GENERAL SECTIONS ================= */
+
+.section {
+    padding: 95px 0;
+}
+
+.section-head {
+    text-align: center;
+    max-width: 670px;
+    margin: 0 auto 48px;
+}
+
+.kicker {
+    color: #4c72e8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-head h2 {
+    font-size: clamp(29px,3.5vw,42px);
+    letter-spacing: -1.7px;
+    color: #142746;
+    margin-top: 13px;
+}
+
+.section-head p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+/* ================= FEATURES ================= */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.step-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 28px 32px;
+    border: 1px solid #e7edf7;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#fff,#f8faff);
+    box-shadow: 0 12px 35px #17345d0a;
+    transition: .3s;
+}
+
+.step-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 25px 55px #17345d18;
+    border-color: #c8d8ff;
+}
+
+.step-card:after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    right: -75px;
+    top: -80px;
+    background: radial-gradient(circle,#dce8ff,transparent 70%);
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    color: #3767e8;
+    background: linear-gradient(145deg,#edf3ff,#dce7ff);
+    box-shadow: inset 0 1px 2px #fff,
+                0 8px 18px #3767e81a;
+    margin-bottom: 26px;
+}
+
+.step-number {
+    color: #4f76e9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.step-card h3 {
+    font-size: 19px;
+    color: #1b2e4d;
+    margin-top: 9px;
+}
+
+.step-card p {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #77859b;
+    margin-top: 12px;
+}
+
+/* ================= MISSION ================= */
+
+.mission {
+    background: linear-gradient(135deg,#f2f6ff,#f9fbff);
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.mission h2 {
+    font-size: clamp(30px,3.5vw,43px);
+    line-height: 1.2;
+    letter-spacing: -1.7px;
+    color: #142746;
+    margin-top: 15px;
+}
+
+.mission h2 span {
+    color: #4d73e8;
+}
+
+.mission-copy {
+    font-size: 14px;
+    line-height: 1.95;
+    color: #71809a;
+    margin-top: 20px;
+    max-width: 500px;
+}
+
+.mission-list {
+    display: grid;
+    gap: 14px;
+}
+
+.mission-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    background: #ffffffc9;
+    border: 1px solid #e3eaf6;
+    border-radius: 15px;
+    box-shadow: 0 10px 28px #1a37630a;
+}
+
+.check {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #e2f8ef;
+    color: #159d70;
+    font-weight: 800;
+}
+
+.mission-point strong {
+    display: block;
+    color: #203451;
+    font-size: 13px;
+}
+
+.mission-point small {
+    display: block;
+    color: #7c899d;
+    font-size: 11px;
+    line-height: 1.65;
+    margin-top: 5px;
+}
+
+.safety-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 3px solid #5c80ed;
+    background: #edf3ff;
+    border-radius: 0 10px 10px 0;
+    color: #63738e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* ================= CTA ================= */
+
+.cta {
+    padding: 0 0 95px;
+}
+
+.cta-panel {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 65px 25px;
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at 85% 15%,#668aff55,transparent 30%),
+        linear-gradient(120deg,#0b1d3a,#183d73 70%,#244d89);
+    box-shadow: 0 25px 60px #153b7a30;
+    color: #fff;
+}
+
+.cta-panel:before,
+.cta-panel:after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ffffff17;
+    border-radius: 50%;
+    width: 300px;
+    height: 300px;
+    top: -190px;
+    left: -100px;
+}
+
+.cta-panel:after {
+    width: 420px;
+    height: 420px;
+    top: auto;
+    left: auto;
+    right: -160px;
+    bottom: -310px;
+}
+
+.cta-panel h2 {
+    position: relative;
+    font-size: clamp(27px,3vw,37px);
+    letter-spacing: -1.2px;
+}
+
+.cta-panel p {
+    position: relative;
+    color: #c6d5ed;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 570px;
+    margin: 14px auto 26px;
+}
+
+.cta-panel .btn {
+    position: relative;
+    background: #fff;
+    color: #244eae;
+    box-shadow: 0 10px 25px #0002;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #07162d;
+    color: #fff;
+    padding: 52px 0 22px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 35px;
+}
+
+.footer-brand p {
+    max-width: 340px;
+    color: #9aabc6;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.footer-col h3 {
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+.footer-col a {
+    display: block;
+    color: #9aabc6;
+    font-size: 12px;
+    margin: 11px 0;
+    transition: .2s;
+}
+
+.footer-col a:hover {
+    color: #fff;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff18;
+    padding-top: 20px;
+    text-align: center;
+    color: #7386a4;
+    font-size: 10px;
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:900px) {
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-copy {
+        max-width: 650px;
+    }
+
+    .visual-wrap {
+        height: 390px;
+    }
+
+    .float-card.top {
+        left: 8%;
+    }
+
+    .float-card.bottom {
+        right: 8%;
+    }
+
+    .mission-grid {
+        gap: 35px;
+    }
+
+    .steps {
+        gap: 15px;
+    }
+
+    .step-card {
+        padding: 25px 21px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:680px) {
+
+    .container {
+        width: 88%;
+    }
+
+    .navbar {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 15px 6% 22px;
+        background: #0a1c37;
+        border-top: 1px solid #ffffff17;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 5px;
+    }
+
+    .nav-links .nav-cta {
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    .hero {
+        padding: 62px 0 55px;
+        min-height: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px,11vw,54px);
+        letter-spacing: -2px;
+    }
+
+    .hero-copy {
+        font-size: 13px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .visual-wrap {
+        height: 330px;
+    }
+
+    .orbit {
+        width: 290px;
+        height: 290px;
+    }
+
+    .shield-scene {
+        transform: scale(.82);
+    }
+
+    .float-card.top {
+        top: 12px;
+        left: -3px;
+    }
+
+    .float-card.bottom {
+        right: -3px;
+        bottom: 10px;
+    }
+
+    .float-card {
+        padding: 10px 12px;
+    }
+
+    .float-card strong {
+        font-size: 10px;
+    }
+
+    .trust-inner {
+        gap: 14px 22px;
+        font-size: 10px;
+    }
+
+    .section {
+        padding: 68px 0;
+    }
+
+    .section-head {
+        margin-bottom: 32px;
+    }
+
+    .section-head p {
+        font-size: 12px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .step-card {
+        padding: 25px;
+    }
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .mission-copy {
+        font-size: 13px;
+    }
+
+    .cta {
+        padding-bottom: 65px;
+    }
+
+    .cta-panel {
+        padding: 48px 20px;
+        border-radius: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .footer-brand {
+        grid-column: 1/-1;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *:before,
+    *:after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="nav-inner">
+
+        <a class="logo" href="index.html" aria-label="ChildSafe home">
+            <span class="logo-mark">🛡</span>
+            Child<span>Safe</span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+            type="button">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+
+            <a href="#how-it-works">How it works</a>
+
+            <a href="#about">Our mission</a>
+
+            <a href="login.html">Login</a>
+
+            <a class="nav-cta" href="register.html">
+                Get started →
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="eyebrow">
+                <span class="pulse"></span>
+                EVERY CHILD DESERVES TO BE SAFE
+            </div>
+
+            <h1>
+                Bringing hope closer.
+                <br>
+                <span>One child at a time.</span>
+            </h1>
+
+            <p class="hero-copy">
+                Every missing child deserves attention, and every family
+                deserves hope. ChildSafe helps people submit child-related
+                reports, explore available information and support responsible
+                efforts to reconnect families.
+            </p>
+
+            <div class="hero-actions">
+
+                <a class="btn btn-primary" href="register.html">
+                    ＋ Report a child →
+                </a>
+
+                <a class="btn btn-glass" href="login.html">
+                    Sign in to your account ↗
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <b>✓</b>
+                A community-focused platform built around care,
+                awareness and responsible access.
+            </div>
+
+        </div>
+
+
+        <!-- 3D SHIELD -->
+
+        <div class="visual-wrap">
+
+            <div class="orbit"></div>
+
+            <div class="glow"></div>
+
+            <div class="shield-scene">
+
+                <div class="shield-back"></div>
+
+                <div class="shield">
+
+                    <div class="shield-inner">
+
+                        <div class="shield-symbol">
+                            ✦
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="float-card top">
+
+                <div class="float-icon">🔐</div>
+
+                <div>
+                    <strong>Privacy matters</strong>
+                    <small>Responsible information access</small>
+                </div>
+
+            </div>
+
+
+            <div class="float-card bottom">
+
+                <div class="float-icon">🤝</div>
+
+                <div>
+                    <strong>Community powered</strong>
+                    <small>Every responsible action counts</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST BAND -->
+
+<section class="trust-band">
+
+    <div class="container trust-inner">
+
+        <div class="trust-item">
+            <span>✓</span>
+            Simple reporting process
+        </div>
+
+        <div class="trust-item">
+            <span>✓</span>
+            Organised information
+        </div>
+
+        <div class="trust-item">
+            <span>✓</span>
+            Account-based access
+        </div>
+
+        <div class="trust-item">
+            <span>✓</span>
+            Community awareness
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-head">
+
+            <span class="kicker">
+                A CLEAR, SIMPLE PROCESS
+            </span>
+
+            <h2>How ChildSafe works</h2>
+
+            <p>
+                A straightforward way to submit reports, explore available
+                records and help support families through responsible
+                information sharing.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <article class="step-card">
+
+                <div class="step-icon">📝</div>
+
+                <span class="step-number">STEP 01</span>
+
+                <h3>Submit a report</h3>
+
+                <p>
+                    Provide the available details about a missing or found
+                    child through a guided reporting process.
+                </p>
+
+            </article>
+
+
+            <article class="step-card">
+
+                <div class="step-icon">⌕</div>
+
+                <span class="step-number">STEP 02</span>
+
+                <h3>Explore records</h3>
+
+                <p>
+                    Search available reports and review relevant information
+                    that may help identify a possible connection.
+                </p>
+
+            </article>
+
+
+            <article class="step-card">
+
+                <div class="step-icon">💚</div>
+
+                <span class="step-number">STEP 03</span>
+
+                <h3>Support verification</h3>
+
+                <p>
+                    Share information responsibly and allow appropriate
+                    verification before any conclusion is made.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OUR MISSION -->
+
+<section class="section mission" id="about">
+
+    <div class="container mission-grid">
+
+        <div>
+
+            <span class="kicker">
+                OUR MISSION
+            </span>
+
+            <h2>
+                Technology with a purpose.
+                <br>
+                <span>Hope for every family.</span>
+            </h2>
+
+            <p class="mission-copy">
+                ChildSafe is an AI-oriented child-safety project designed
+                to support missing-child reporting and information discovery.
+                It brings reporting, organised records and community awareness
+                together in one accessible platform.
+            </p>
+
+            <div class="safety-note">
+                Important: ChildSafe is a support platform, not an emergency
+                service or an official child-protection authority. Always
+                contact the appropriate local authorities immediately
+                in an emergency.
+            </div>
+
+        </div>
+
+
+        <div class="mission-list">
+
+            <div class="mission-point">
+
+                <div class="check">✓</div>
+
+                <div>
+                    <strong>Easy reporting</strong>
+
+                    <small>
+                        Guided forms help users submit the information
+                        they have available.
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="mission-point">
+
+                <div class="check">✓</div>
+
+                <div>
+                    <strong>Organised information</strong>
+
+                    <small>
+                        Structured records make reports easier
+                        to manage and explore.
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="mission-point">
+
+                <div class="check">✓</div>
+
+                <div>
+                    <strong>Responsible access</strong>
+
+                    <small>
+                        Account-based access helps protect information
+                        that should not be public.
+                    </small>
+                </div>
+
+            </div>
+
+
+            <div class="mission-point">
+
+                <div class="check">✓</div>
+
+                <div>
+                    <strong>Technology-assisted discovery</strong>
+
+                    <small>
+                        Matching tools can help highlight potentially
+                        relevant reports for further human review.
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <div class="cta-panel">
+
+            <h2>
+                Small actions can make a meaningful difference.
+            </h2>
+
+            <p>
+                Join the ChildSafe community and help build awareness
+                around missing-child reporting and responsible
+                information discovery.
+            </p>
+
+            <a class="btn" href="register.html">
+                Create your account →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a class="logo" href="index.html">
+                    <span class="logo-mark">🛡</span>
+                    Child<span>Safe</span>
+                </a>
+
+                <p>
+                    A technology-driven initiative focused on missing-child
+                    reporting, information discovery and community awareness.
+                </p>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="#how-it-works">How it works</a>
+
+                <a href="#about">Our mission</a>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h3>Your account</h3>
+
+                <a href="login.html">Login</a>
+
+                <a href="register.html">Create an account</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2026 ChildSafe. Protect every child. All rights reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+
+const navLinks = document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    const open = navLinks.classList.toggle("active");
+
+    menuToggle.textContent = open ? "✕" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(open)
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+
+
+/* Close menu after clicking navigation link */
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+    });
+
+});
+
+
+/* Reset menu when switching to desktop */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 680) {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildSafe | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            min-height: 720px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(15, 23, 42, 0.15);
+        }
+
+        /* LEFT LOGIN SECTION */
+
+        .login-section {
+            padding: 55px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 55px;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: #e0f2fe;
+            color: #0284c7;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .brand h2 {
+            color: #0f172a;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand h2 span {
+            color: #0284c7;
+        }
+
+        .welcome-text {
+            margin-bottom: 35px;
+        }
+
+        .welcome-text h1 {
+            font-size: 36px;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .welcome-text p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #dbe3ed;
+            background: #f8fafc;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: #0284c7;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.10);
+        }
+
+        .password-input {
+            padding-right: 70px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #0284c7;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0 28px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #64748b;
+        }
+
+        .remember input {
+            accent-color: #0284c7;
+        }
+
+        .form-options a {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, #075985);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(2, 132, 199, 0.30);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            font-size: 13px;
+            text-align: center;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 28px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .register-link a {
+            color: #0284c7;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .security-note {
+            text-align: center;
+            margin-top: 38px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* RIGHT FULL-SIZE PHOTO SECTION */
+
+        .image-section {
+            position: relative;
+            min-height: 720px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+
+            background-image: url("background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* FULL-SIZE CHILD PHOTO */
+
+        .child-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            margin: 0;
+            z-index: 0;
+        }
+
+        /* DARK OVERLAY */
+
+        .image-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(3, 30, 55, 0.30),
+                rgba(3, 30, 55, 0.78)
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .image-top,
+        .image-content,
+        .image-footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .image-top {
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .image-content {
+            width: 100%;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .image-content h2 {
+            color: white;
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-content h2 span {
+            color: #7dd3fc;
+        }
+
+        .image-content p {
+            max-width: 370px;
+            margin: auto;
+            color: #f0f9ff;
+            font-size: 14px;
+            line-height: 1.9;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .image-footer {
+            color: #e0f2fe;
+            font-size: 11px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 900px) {
+            body {
+                padding: 15px;
+            }
+
+            .main-container {
+                max-width: 550px;
+                grid-template-columns: 1fr;
+            }
+
+            .login-section {
+                padding: 40px 30px;
+            }
+
+            .brand {
+                margin-bottom: 35px;
+            }
+
+            .image-section {
+                min-height: 600px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-section {
+                padding: 30px 22px;
+            }
+
+            .welcome-text h1 {
+                font-size: 29px;
+            }
+
+            .image-section {
+                min-height: 520px;
+                padding: 25px 18px;
+            }
+
+            .image-content h2 {
+                font-size: 27px;
+            }
+
+            .form-options {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LOGIN FORM -->
+
+        <section class="login-section">
+
+            <div class="brand">
+                <div class="brand-icon">🛡️</div>
+
+                <h2>
+                    Child<span>Safe</span>
+                </h2>
+            </div>
+
+            <div class="welcome-text">
+                <h1>Welcome Back!</h1>
+
+                <p>
+                    Sign in to your ChildSafe account.
+                    Together, let's build a safer tomorrow
+                    for every child.
+                </p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-box">
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-box">
+                        <input
+                            type="password"
+                            id="password"
+                            class="password-input"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                        >
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+
+                    <label class="remember">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="login-btn"
+                    id="loginButton"
+                >
+                    Login to ChildSafe →
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <div class="security-note">
+                🔒 Secure Login | ChildSafe © 2026
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PHOTO SECTION -->
+
+        <section class="image-section">
+
+            <!-- FULL-SIZE PHOTO -->
+            <img
+                src="image.png"
+                alt="Child wearing a blue shirt holding a toy"
+                class="child-photo"
+                id="childPhoto"
+            >
+
+            <div class="image-top">
+                🛡️ Together for a Safer Tomorrow
+            </div>
+
+            <div class="image-content">
+
+                <h2>
+                    Every Child<br>
+                    <span>Deserves to be Safe.</span>
+                </h2>
+
+                <p>
+                    Every missing child deserves hope.
+                    Every family deserves answers.
+                    Together, we can make a difference.
+                </p>
+
+            </div>
+
+            <div class="image-footer">
+                Protecting Childhood • Spreading Hope • Reuniting Families
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        const API_URL = "http://127.0.0.1:8000";
+
+
+        // SHOW / HIDE PASSWORD
+
+        document.getElementById("togglePassword").addEventListener("click", function () {
+
+            const password = document.getElementById("password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                this.textContent = "HIDE";
+            } else {
+                password.type = "password";
+                this.textContent = "SHOW";
+            }
+
+        });
+
+
+        // FORGOT PASSWORD
+
+        document.getElementById("forgotPassword").addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            alert("Please contact the ChildSafe administrator for password assistance.");
+
+        });
+
+
+        // LOGIN API
+
+        document.getElementById("loginForm").addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const rememberMe = document.getElementById("rememberMe").checked;
+
+            const message = document.getElementById("message");
+            const loginButton = document.getElementById("loginButton");
+
+            message.style.color = "#0284c7";
+            message.textContent = "Signing in...";
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Please wait...";
+
+            try {
+
+                const formData = new URLSearchParams();
+
+                // FastAPI OAuth2 expects username as the field name.
+                formData.append("username", email);
+                formData.append("password", password);
+
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Invalid email or password.");
+                }
+
+                if (!data.access_token) {
+                    throw new Error("Access token was not received.");
+                }
+
+                // Save token according to Remember Me.
+                if (rememberMe) {
+                    localStorage.setItem("access_token", data.access_token);
+                    sessionStorage.removeItem("access_token");
+                } else {
+                    sessionStorage.setItem("access_token", data.access_token);
+                    localStorage.removeItem("access_token");
+                }
+
+                // Fetch user profile.
+                const profileResponse = await fetch(`${API_URL}/profile/me`, {
+                    headers: {
+                        "Authorization": `Bearer ${data.access_token}`
+                    }
+                });
+
+                if (!profileResponse.ok) {
+
+                    localStorage.removeItem("access_token");
+                    sessionStorage.removeItem("access_token");
+
+                    throw new Error("Unable to load your profile. Please sign in again.");
+                }
+
+                const profile = await profileResponse.json();
+
+                message.style.color = "#16a34a";
+                message.textContent = "Login successful! Redirecting...";
+
+                // Redirect Admin or User.
+                if ((profile.role || "").toLowerCase() === "admin") {
+                    window.location.href = "admin.html";
+                } else {
+                    window.location.href = "dashboard.html";
+                }
+
+            } catch (error) {
+
+                message.style.color = "#dc2626";
+                message.textContent = error.message;
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login to ChildSafe →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

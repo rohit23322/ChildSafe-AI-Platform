@@ -1,0 +1,200 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #222;
+}
+
+/* Header */
+.admin-header {
+    background: #172554;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.admin-header h2 {
+    font-size: 24px;
+}
+
+.admin-header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.admin-header a:hover {
+    color: #93c5fd;
+}
+
+.admin-header button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Main Container */
+.container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.container h1 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.container p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Search */
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.search-section input {
+    width: 300px;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+}
+
+.search-section button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.search-section button:hover {
+    background: #1d4ed8;
+}
+
+#resetBtn {
+    background: #64748b;
+}
+
+/* Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #1e3a8a;
+    color: white;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Status */
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-badge.missing {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-badge.found {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Action buttons */
+.action-button {
+    padding: 7px 10px;
+    margin: 3px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.view-button {
+    background: #2563eb;
+}
+
+.found-button {
+    background: #16a34a;
+}
+
+.reopen-button {
+    background: #d97706;
+}
+
+#message {
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-header nav {
+        flex-wrap: wrap;
+    }
+
+    .container {
+        width: 96%;
+    }
+
+    .search-section input {
+        width: 100%;
+    }
+}

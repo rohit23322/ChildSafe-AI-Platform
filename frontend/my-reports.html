@@ -1,0 +1,1419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Reports | ChildSafe</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #101c36;
+    --blue: #3568e8;
+    --background: #f3f6fc;
+    --text: #17233b;
+    --muted: #718096;
+    --border: #e5eaf2;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.dashboard-layout {
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--navy);
+    color: white;
+    padding: 28px 18px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    background: #3568e8;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 23px;
+}
+
+.brand h2 span {
+    color: #72a1ff;
+}
+
+.nav-heading {
+    color: #8291ac;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 28px 13px 13px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    color: #b9c5d9;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: white;
+    background: #1c2c4d;
+}
+
+.sidebar-nav a.active {
+    border-left: 3px solid #6091ff;
+    padding-left: 11px;
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px 12px 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    color: #aab8d0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MAIN */
+
+.dashboard-main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 35px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.breadcrumb span {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+.topbar h1 {
+    font-size: 29px;
+    letter-spacing: -.5px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.secure-label {
+    background: #e4f8ed;
+    color: #16834b;
+    padding: 10px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.new-report-btn {
+    background: #3568e8;
+    color: white;
+    text-decoration: none;
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.new-report-btn:hover {
+    background: #2453c7;
+    transform: translateY(-2px);
+}
+
+/* BANNER */
+
+.welcome-banner {
+    background: linear-gradient(115deg, #1d3970, #4778ed);
+    border-radius: 15px;
+    padding: 25px 28px;
+    color: white;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-banner h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #dce7ff;
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 700px;
+}
+
+.banner-icon {
+    font-size: 45px;
+}
+
+/* STATS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px 20px;
+    box-shadow: 0 5px 20px rgba(28,48,85,.04);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #edf3ff;
+    font-size: 17px;
+}
+
+.stat-number {
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+/* REPORT TABLE */
+
+.reports-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(28,48,85,.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 25px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+}
+
+.card-header h2 {
+    font-size: 17px;
+}
+
+.card-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.report-count {
+    color: #4165aa;
+    background: #edf3ff;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 970px;
+}
+
+thead {
+    background: #f5f8ff;
+}
+
+th {
+    text-align: left;
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 16px 13px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 13px;
+    border-top: 1px solid #edf0f5;
+    font-size: 13px;
+    color: #42516a;
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+/* REPORT ID */
+
+.id-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* CHILD PHOTO AND NAME */
+
+.child-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.child-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eaf0fb;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    color: #5272ad;
+    font-size: 19px;
+}
+
+.child-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.child-name {
+    font-weight: 700;
+    color: #2457c5;
+    max-width: 160px;
+    overflow-wrap: anywhere;
+}
+
+.subtext {
+    font-size: 11px;
+    color: #8793a7;
+    margin-top: 3px;
+}
+
+/* AGE */
+
+.age-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #fff0df;
+    color: #d97706;
+    font-weight: 800;
+    border: 1px solid #ffdfb8;
+}
+
+/* GENDER */
+
+.gender-badge {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.gender-male {
+    color: #2563c7;
+    background: #e6f1ff;
+}
+
+.gender-female {
+    color: #c04487;
+    background: #ffeaf4;
+}
+
+.gender-other {
+    color: #7750b5;
+    background: #f0eaff;
+}
+
+/* LOCATION */
+
+.location-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e8f9f4;
+    color: #13866a;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    max-width: 190px;
+    overflow-wrap: anywhere;
+}
+
+/* TYPE AND STATUS */
+
+.type-badge {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: #f0edff;
+    color: #6941c6;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-missing {
+    color: #b45309;
+    background: #fff3d9;
+}
+
+.status-found {
+    color: #13804b;
+    background: #e4f8ed;
+}
+
+/* ACTION */
+
+.view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: linear-gradient(110deg, #3568e8, #5485f3);
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.view-btn:hover {
+    background: #2453c7;
+    transform: translateY(-2px);
+}
+
+/* MESSAGES */
+
+#myReportsMessage {
+    display: none;
+    margin-bottom: 18px;
+    padding: 13px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#myReportsMessage.success {
+    display: block;
+    background: #eaf8f0;
+    color: #137a46;
+}
+
+#myReportsMessage.error {
+    display: block;
+    background: #fff0f1;
+    color: #b42332;
+}
+
+#myReportsMessage.info {
+    display: block;
+    background: #edf3ff;
+    color: #3159a5;
+}
+
+.loading-cell,
+.empty-cell {
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.empty-icon {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+/* MOBILE */
+
+.mobile-menu-btn {
+    display: none;
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 10px 13px;
+    border-radius: 8px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media(max-width:1050px) {
+    .dashboard-main {
+        padding: 28px 24px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .secure-label {
+        display: none;
+    }
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(10,20,40,.5);
+        z-index: 90;
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 25px;
+    }
+
+    .mobile-menu-btn {
+        display: inline-block;
+    }
+}
+
+@media(max-width:600px) {
+    .dashboard-main {
+        padding: 18px 14px 35px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+        font-size: 24px;
+    }
+
+    .topbar-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .welcome-banner {
+        padding: 19px;
+    }
+
+    .banner-icon {
+        font-size: 32px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .card-header {
+        padding: 19px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <h2>Child<span>Safe</span></h2>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="report.html">
+                <span class="nav-icon">＋</span> Report Missing Child
+            </a>
+
+            <a href="my-reports.html" class="active">
+                <span class="nav-icon">▤</span> My Reports
+            </a>
+
+            <a href="search.html">
+                <span class="nav-icon">⌕</span> Search Children
+            </a>
+
+            <a href="profile.html">
+                <span class="nav-icon">♙</span> My Profile
+            </a>
+
+            <a href="#" id="logoutLink">
+                <span class="nav-icon">↪</span> Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <strong>ChildSafe</strong><br>
+            Together for a Safer Tomorrow
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="mobile-menu-btn"
+                        id="mobileMenuBtn"
+                        type="button"
+                        aria-label="Open menu">
+                    ☰
+                </button>
+
+                <div>
+                    <div class="breadcrumb">
+                        Dashboard / <span>My Reports</span>
+                    </div>
+
+                    <h1>My Reports</h1>
+
+                    <p>Manage and track the child reports you have submitted.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="secure-label">🔒 Private Reports</div>
+
+                <a href="report.html" class="new-report-btn">
+                    + New Report
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+        <section class="welcome-banner">
+
+            <div>
+                <h2>Your Reports, Your Contribution 💙</h2>
+
+                <p>
+                    Every report matters. Review your submitted reports,
+                    check their status and open a report to view its details
+                    and available AI similarity suggestions.
+                </p>
+            </div>
+
+            <div class="banner-icon">🛡️</div>
+
+        </section>
+
+        <p id="myReportsMessage" role="status" aria-live="polite"></p>
+
+        <!-- REPORT STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total reports</span>
+                    <span class="stat-icon">📋</span>
+                </div>
+                <div class="stat-number" id="totalReports">—</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Missing reports</span>
+                    <span class="stat-icon">🔎</span>
+                </div>
+                <div class="stat-number" id="missingReports">—</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Found reports</span>
+                    <span class="stat-icon">💚</span>
+                </div>
+                <div class="stat-number" id="foundReports">—</div>
+            </div>
+
+        </section>
+
+        <!-- REPORT TABLE -->
+        <section class="reports-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Submitted Child Reports</h2>
+                    <p>
+                        A list of reports submitted from your account.
+                        Select View Details to open a report.
+                    </p>
+                </div>
+
+                <span class="report-count" id="reportCount">
+                    LOADING
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Child</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Last Seen / Found At</th>
+                            <th>Report Type</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="myReportsTable">
+
+                        <tr>
+                            <td colspan="8" class="loading-cell">
+                                Loading your reports...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+"use strict";
+
+const API_URL = "http://127.0.0.1:8000";
+
+const tableBody = document.getElementById("myReportsTable");
+const messageBox = document.getElementById("myReportsMessage");
+
+const token =
+    localStorage.getItem("access_token") ||
+    sessionStorage.getItem("access_token");
+
+
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+}
+
+
+/* SHOW MESSAGE */
+
+function showMessage(message, type = "info") {
+
+    messageBox.textContent = message;
+    messageBox.className = type;
+
+}
+
+
+function clearMessage() {
+
+    messageBox.textContent = "";
+    messageBox.className = "";
+
+}
+
+
+/* READ API RESPONSE */
+
+function getReportArray(payload) {
+
+    if (Array.isArray(payload)) {
+        return payload;
+    }
+
+    if (Array.isArray(payload?.reports)) {
+        return payload.reports;
+    }
+
+    if (Array.isArray(payload?.items)) {
+        return payload.items;
+    }
+
+    if (Array.isArray(payload?.data)) {
+        return payload.data;
+    }
+
+    return [];
+
+}
+
+
+/* FORMAT DATE */
+
+function formatDate(value) {
+
+    if (!value) {
+        return "—";
+    }
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+
+}
+
+
+/* NORMALIZE STATUS */
+
+function normalizeStatus(report) {
+
+    const value = String(
+        report.status || report.report_type || "Missing"
+    ).toLowerCase();
+
+    return value === "found" ? "Found" : "Missing";
+
+}
+
+
+/* GENDER CLASS */
+
+function genderClass(gender) {
+
+    const value = String(gender || "").toLowerCase();
+
+    if (value === "male") {
+        return "gender-male";
+    }
+
+    if (value === "female") {
+        return "gender-female";
+    }
+
+    return "gender-other";
+
+}
+
+
+/* LOAD CHILD PHOTO */
+
+async function loadChildPhoto(childId, imageElement, placeholder) {
+
+    if (!token || !childId) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/images/${encodeURIComponent(childId)}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            return;
+        }
+
+        const blob = await response.blob();
+
+        const objectUrl = URL.createObjectURL(blob);
+
+        imageElement.onload = () => {
+            imageElement.style.display = "block";
+            placeholder.style.display = "none";
+            URL.revokeObjectURL(objectUrl);
+        };
+
+        imageElement.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+        };
+
+        imageElement.src = objectUrl;
+
+    } catch (error) {
+
+        console.warn("Could not load report photo:", error);
+
+    }
+
+}
+
+
+/* RENDER REPORTS */
+
+function renderReports(reports) {
+
+    tableBody.innerHTML = "";
+
+    const total = reports.length;
+
+    const missing = reports.filter(
+        item => normalizeStatus(item) === "Missing"
+    ).length;
+
+    const found = reports.filter(
+        item => normalizeStatus(item) === "Found"
+    ).length;
+
+
+    document.getElementById("totalReports").textContent = total;
+
+    document.getElementById("missingReports").textContent = missing;
+
+    document.getElementById("foundReports").textContent = found;
+
+    document.getElementById("reportCount").textContent =
+        `${total} REPORT${total === 1 ? "" : "S"}`;
+
+
+    if (!total) {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty-cell">
+                    <div class="empty-icon">📭</div>
+
+                    <strong>No reports found</strong>
+
+                    <br>
+
+                    You have not submitted any child reports yet.
+
+                    <br>
+
+                    <a class="view-btn"
+                       style="margin-top:14px"
+                       href="report.html">
+                        + Create Your First Report
+                    </a>
+                </td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+
+    reports.forEach(report => {
+
+        const id = report.id ?? report.child_id;
+
+        const name =
+            report.child_name ||
+            report.name ||
+            "Name not provided";
+
+        const age = report.age ?? "—";
+
+        const gender =
+            report.gender ||
+            "Not specified";
+
+        const location =
+            report.last_seen_location ||
+            report.location ||
+            "Not specified";
+
+        const status = normalizeStatus(report);
+
+        const reportType =
+            report.report_type ||
+            status;
+
+        const statusClass =
+            status === "Found"
+                ? "status-found"
+                : "status-missing";
+
+        const detailsUrl =
+            `child-details.html?id=${encodeURIComponent(id)}`;
+
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+
+            <td>
+                <span class="id-badge">
+                    #${escapeHTML(id ?? "—")}
+                </span>
+            </td>
+
+            <td>
+
+                <div class="child-cell">
+
+                    <div class="child-thumb">
+
+                        <span class="photo-placeholder">👦</span>
+
+                        <img alt="" style="display:none">
+
+                    </div>
+
+                    <div>
+
+                        <div class="child-name">
+                            ${escapeHTML(name)}
+                        </div>
+
+                        <div class="subtext">
+                            Reported ${escapeHTML(
+                                formatDate(
+                                    report.created_at ||
+                                    report.missing_date
+                                )
+                            )}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+            <td>
+                <span class="age-badge">
+                    ${escapeHTML(age)}
+                </span>
+            </td>
+
+            <td>
+                <span class="gender-badge ${genderClass(gender)}">
+                    ${escapeHTML(gender)}
+                </span>
+            </td>
+
+            <td>
+                <span class="location-badge">
+                    📍 ${escapeHTML(location)}
+                </span>
+            </td>
+
+            <td>
+                <span class="type-badge">
+                    ${escapeHTML(reportType)}
+                </span>
+            </td>
+
+            <td>
+                <span class="status-badge ${statusClass}">
+                    ${escapeHTML(status)}
+                </span>
+            </td>
+
+            <td>
+                <a class="view-btn"
+                   href="${detailsUrl}">
+                    👁 View Details
+                </a>
+            </td>
+
+        `;
+
+        tableBody.appendChild(row);
+
+
+        const image = row.querySelector("img");
+
+        const placeholder =
+            row.querySelector(".photo-placeholder");
+
+        if (id !== undefined && id !== null) {
+
+            loadChildPhoto(
+                id,
+                image,
+                placeholder
+            );
+
+        }
+
+    });
+
+}
+
+
+/* LOAD MY REPORTS */
+
+async function loadMyReports() {
+
+    if (!token) {
+
+        showMessage(
+            "Your session is missing or expired. Please log in again.",
+            "error"
+        );
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty-cell">
+                    Please log in to view your reports.
+                </td>
+            </tr>
+        `;
+
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1400);
+
+        return;
+
+    }
+
+
+    clearMessage();
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/children/my-reports`,
+            {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: "application/json"
+                }
+            }
+        );
+
+
+        if (response.status === 401) {
+
+            showMessage(
+                "Your login session has expired. Please log in again.",
+                "error"
+            );
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty-cell">
+                        Session expired.
+                    </td>
+                </tr>
+            `;
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1400);
+
+            return;
+
+        }
+
+
+        if (response.status === 403) {
+
+            throw new Error(
+                "You do not have permission to view these reports. Please log in with your user account."
+            );
+
+        }
+
+
+        if (!response.ok) {
+
+            const detail = await response.text();
+
+            throw new Error(
+                `Could not load reports (${response.status}). ${detail.slice(0, 180)}`
+            );
+
+        }
+
+
+        const payload = await response.json();
+
+        const reports = getReportArray(payload);
+
+        renderReports(reports);
+
+    } catch (error) {
+
+        console.error("My reports error:", error);
+
+        showMessage(
+            error.message ||
+            "Unable to load your reports. Check that the backend is running.",
+            "error"
+        );
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty-cell">
+                    Unable to load reports.
+                    Check the backend and refresh this page.
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("reportCount").textContent =
+            "UNAVAILABLE";
+
+        document.getElementById("totalReports").textContent = "—";
+
+        document.getElementById("missingReports").textContent = "—";
+
+        document.getElementById("foundReports").textContent = "—";
+
+    }
+
+}
+
+
+/* LOGOUT */
+
+function logout() {
+
+    localStorage.removeItem("access_token");
+    sessionStorage.removeItem("access_token");
+
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+}
+
+
+document.getElementById("logoutLink").addEventListener(
+    "click",
+    event => {
+        event.preventDefault();
+        logout();
+    }
+);
+
+
+/* MOBILE SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+
+const overlay = document.getElementById("sidebarOverlay");
+
+document.getElementById("mobileMenuBtn").addEventListener(
+    "click",
+    () => {
+
+        sidebar.classList.toggle("open");
+
+        overlay.classList.toggle("show");
+
+    }
+);
+
+
+overlay.addEventListener("click", () => {
+
+    sidebar.classList.remove("open");
+
+    overlay.classList.remove("show");
+
+});
+
+
+/* INITIALIZE */
+
+loadMyReports();
+
+</script>
+
+</body>
+</html>

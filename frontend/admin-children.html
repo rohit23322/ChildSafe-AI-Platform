@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Children | ChildSafe Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #315bea;
+    --primary-dark: #2448c9;
+    --sidebar: #101b33;
+    --background: #f5f7fc;
+    --text: #18243b;
+    --muted: #8994a8;
+    --border: #e9edf4;
+    --white: #ffffff;
+    --success: #16a36a;
+    --danger: #e5484d;
+    --warning: #e99a27;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* MAIN LAYOUT */
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--sidebar);
+    color: white;
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 17px;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 38px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#4384ff,#6558e9);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.brand h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand p {
+    color: #98a8c5;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    margin-top: 4px;
+}
+
+.nav-title {
+    font-size: 10px;
+    color: #71809e;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 13px;
+    margin-bottom: 13px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #b9c5dc;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav-link span:first-child {
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    background: #1d2d4d;
+    color: white;
+}
+
+.nav-link.active {
+    background: linear-gradient(110deg,#315bea,#594de5);
+    color: white;
+    box-shadow: 0 5px 15px rgba(49,91,234,.2);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #293751;
+    padding-top: 18px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 28px 35px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb strong {
+    color: var(--text);
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.admin-avatar {
+    height: 42px;
+    width: 42px;
+    border-radius: 50%;
+    background: #e5eaff;
+    color: #315bea;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 12px;
+}
+
+.admin-profile small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* PAGE HEADER */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.admin-badge {
+    padding: 9px 14px;
+    background: #e8efff;
+    color: #315bea;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 19px;
+    margin-bottom: 27px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(20,35,70,.025);
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(20,35,70,.07);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    font-weight: 800;
+    margin-top: 9px;
+}
+
+.stat-icon {
+    height: 49px;
+    width: 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.blue { background:#eaf0ff; color:#315bea; }
+.orange { background:#fff3e3; color:#e99a27; }
+.green { background:#e4f8ed; color:#16a36a; }
+
+/* TABLE CARD */
+
+.content-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(20,35,70,.035);
+}
+
+.card-header {
+    padding: 23px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.card-header p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #f8faff;
+    border: 1px solid #e5eaf3;
+    border-radius: 9px;
+    padding: 0 11px;
+}
+
+.search-box input {
+    width: 190px;
+    padding: 11px 7px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.btn {
+    padding: 11px 15px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-light {
+    background: #eef2f8;
+    color: #536078;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #f8faff;
+}
+
+th {
+    padding: 16px 14px;
+    text-align: left;
+    color: #78849a;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 14px;
+    border-top: 1px solid #edf0f5;
+    color: #536078;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+th:last-child,
+td:last-child {
+    text-align: center;
+    min-width: 280px;
+}
+
+td:last-child {
+    white-space: nowrap;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.status-badge.missing {
+    background: #fff0f0;
+    color: #d83c45;
+}
+
+.status-badge.found {
+    background: #e7f8ee;
+    color: #168b53;
+}
+
+/* ACTION BUTTONS */
+
+td:last-child button {
+    border: none !important;
+    padding: 8px 12px !important;
+    margin: 3px !important;
+    border-radius: 7px !important;
+    color: white !important;
+    font-family: inherit !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    transition: .2s !important;
+}
+
+td:last-child button:hover {
+    transform: translateY(-2px);
+    filter: brightness(.92);
+}
+
+td:last-child button:nth-of-type(1) {
+    background: #315bea !important;
+}
+
+td:last-child button:nth-of-type(2) {
+    background: #16a36a !important;
+}
+
+td:last-child button:nth-of-type(3) {
+    background: #e99a27 !important;
+}
+
+td:last-child button:nth-of-type(4) {
+    background: #e5484d !important;
+}
+
+/* MESSAGE */
+
+.message {
+    padding: 13px 23px;
+    color: #d04444;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.table-footer {
+    padding: 16px 22px;
+    color: #929caf;
+    font-size: 10px;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+        padding: 25px 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 7px;
+    }
+
+    .brand {
+        padding: 0 2px 30px;
+    }
+
+    .brand h2,
+    .brand p,
+    .nav-title,
+    .nav-text {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 20px 12px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .toolbar {
+        width: 100%;
+    }
+
+    .search-box {
+        flex: 1;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .admin-profile strong,
+    .admin-profile small {
+        display: none;
+    }
+
+    .topbar {
+        margin-bottom: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🛡️</div>
+            <div>
+                <h2>ChildSafe</h2>
+                <p>ADMIN CONTROL PANEL</p>
+            </div>
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="admin.html" class="nav-link">
+            <span>📊</span>
+            <span class="nav-text">Dashboard</span>
+        </a>
+
+        <a href="admin-children.html" class="nav-link active">
+            <span>👶</span>
+            <span class="nav-text">Manage Children</span>
+        </a>
+
+        <a href="admin-users.html" class="nav-link">
+            <span>👥</span>
+            <span class="nav-text">Manage Users</span>
+        </a>
+
+        <a href="index.html" class="nav-link">
+            <span>🌐</span>
+            <span class="nav-text">Visit Website</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="#" class="nav-link" id="logoutBtn">
+                <span>🚪</span>
+                <span class="nav-text">Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <div class="breadcrumb">
+                Administration / <strong>Manage Children</strong>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+
+            <div>
+                <h1>Manage Children</h1>
+                <p>
+                    Monitor, review and manage all missing and found child reports.
+                </p>
+            </div>
+
+            <span class="admin-badge">● ADMIN ACCESS</span>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div>
+                    <p>Total Child Reports</p>
+                    <h2 id="totalReports">0</h2>
+                </div>
+                <div class="stat-icon blue">👶</div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Missing Children</p>
+                    <h2 id="missingReports">0</h2>
+                </div>
+                <div class="stat-icon orange">🔍</div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Found Children</p>
+                    <h2 id="foundReports">0</h2>
+                </div>
+                <div class="stat-icon green">✓</div>
+            </div>
+
+        </section>
+
+        <!-- REPORTS TABLE -->
+        <section class="content-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Children Reports</h2>
+                    <p>Review and manage all submitted child reports.</p>
+                </div>
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>🔎</span>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search child reports..."
+                        >
+                    </div>
+
+                    <button class="btn btn-primary" id="searchBtn">
+                        Search
+                    </button>
+
+                    <button class="btn btn-light" id="resetBtn">
+                        Reset
+                    </button>
+
+                    <button class="btn btn-light" id="refreshBtn">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Child Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Last Seen Location</th>
+                            <th>Missing Date</th>
+                            <th>Status</th>
+                            <th>Reported By</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="childrenTable">
+
+                        <tr>
+                            <td colspan="9" style="text-align:center;padding:30px;">
+                                Loading child reports...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                ChildSafe Administration · Secure Child Report Management
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- EXISTING JAVASCRIPT -->
+<script src="admin-children.js"></script>
+
+<script>
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    localStorage.removeItem("access_token");
+    sessionStorage.removeItem("access_token");
+
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+});
+
+// REFRESH
+document.getElementById("refreshBtn").addEventListener("click", function() {
+    window.location.reload();
+});
+
+// SEARCH BUTTON
+document.getElementById("searchBtn").addEventListener("click", function() {
+
+    document.getElementById("searchInput").dispatchEvent(
+        new KeyboardEvent("keyup", { bubbles: true })
+    );
+
+});
+
+// RESET BUTTON
+document.getElementById("resetBtn").addEventListener("click", function() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("searchInput").dispatchEvent(
+        new KeyboardEvent("keyup", { bubbles: true })
+    );
+
+});
+
+// UPDATE STATISTICS
+function updateReportStats() {
+
+    const table = document.getElementById("childrenTable");
+
+    if (!table) return;
+
+    const rows = Array.from(table.querySelectorAll("tr")).filter(row => {
+        return row.querySelectorAll("td").length >= 9;
+    });
+
+    let missing = 0;
+    let found = 0;
+
+    rows.forEach(row => {
+
+        const status = row.cells[6].textContent.trim().toLowerCase();
+
+        if (status.includes("found")) {
+            found++;
+        } else if (status.includes("missing")) {
+            missing++;
+        }
+
+    });
+
+    document.getElementById("totalReports").textContent = rows.length;
+    document.getElementById("missingReports").textContent = missing;
+    document.getElementById("foundReports").textContent = found;
+
+}
+
+const table = document.getElementById("childrenTable");
+
+if (table) {
+
+    const observer = new MutationObserver(updateReportStats);
+
+    observer.observe(table, {
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+
+    updateReportStats();
+
+}
+
+</script>
+
+</body>
+</html>

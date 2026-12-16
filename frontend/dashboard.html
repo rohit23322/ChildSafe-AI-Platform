@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChildSafe | User Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #17233c;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* MAIN LAYOUT */
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            background: #111c35;
+            color: white;
+            padding: 27px 18px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .sidebar-logo {
+            font-size: 25px;
+            font-weight: 800;
+            padding: 0 10px 35px;
+            letter-spacing: -1px;
+        }
+
+        .sidebar-logo span {
+            color: #6f93ff;
+        }
+
+        .sidebar-label {
+            color: #7f8da9;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 14px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 13px;
+            border-radius: 10px;
+            color: #c2cce0;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .sidebar-nav a .nav-icon {
+            font-size: 19px;
+            width: 23px;
+            text-align: center;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            box-shadow: 0 5px 15px rgba(37,99,235,.2);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #293651;
+            padding-top: 18px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            background: #263552;
+            color: #ffb6b6;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .logout-btn:hover {
+            background: #a83245;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .dashboard-main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 38px;
+        }
+
+        /* HEADER */
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .header-title h1 {
+            font-size: 27px;
+            font-weight: 800;
+            color: #182b4b;
+            letter-spacing: -.8px;
+        }
+
+        .header-title p {
+            color: #8a95a8;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .welcome-label {
+            text-align: right;
+        }
+
+        .welcome-label strong {
+            display: block;
+            font-size: 12px;
+            color: #253653;
+        }
+
+        .welcome-label small {
+            display: block;
+            color: #8a95a8;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dce7ff, #c8d5ff);
+            color: #3156bd;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: 800;
+            border: 2px solid white;
+            box-shadow: 0 3px 10px rgba(30,50,100,.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            border: none;
+            background: #e9efff;
+            color: #315ed2;
+            padding: 9px 12px;
+            font-size: 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #244fbd, #5148d7);
+            color: white;
+            padding: 27px 30px;
+            border-radius: 16px;
+            margin-bottom: 27px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 25px rgba(53,78,190,.15);
+        }
+
+        .welcome-banner h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .welcome-banner p {
+            color: #e0e6ff;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 9px;
+            max-width: 560px;
+        }
+
+        .banner-icon {
+            font-size: 49px;
+            opacity: .9;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            margin: 28px 0 17px;
+        }
+
+        .section-title h2 {
+            font-size: 17px;
+            color: #203452;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: #8a95a8;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* STATISTICS */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px 17px;
+            border-radius: 14px;
+            border: 1px solid #e9edf5;
+            box-shadow: 0 4px 15px rgba(20,35,70,.035);
+            transition: .25s;
+            min-width: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(20,35,70,.08);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-card p {
+            color: #8490a4;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            margin-top: 15px;
+            font-weight: 800;
+            color: #1d3153;
+        }
+
+        .stat-card small {
+            display: block;
+            color: #9aa4b5;
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        .stat-blue { background: #e9efff; color: #3565db; }
+        .stat-orange { background: #fff2df; color: #e99524; }
+        .stat-green { background: #e1f8ec; color: #159957; }
+        .stat-purple { background: #f0eaff; color: #8055d9; }
+        .stat-pink { background: #ffe9f1; color: #d94d83; }
+
+        /* RECENT REPORTS */
+
+        .recent-section {
+            background: white;
+            border: 1px solid #e9edf5;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(20,35,70,.035);
+            margin-top: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 22px 23px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .section-header h2 {
+            color: #1d3153;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: #929caf;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .section-header a {
+            color: #3568e8;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .section-header a:hover {
+            color: #183eaa;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .reports-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        .reports-table thead {
+            background: #f7f9fc;
+        }
+
+        .reports-table th {
+            text-align: left;
+            padding: 15px 17px;
+            color: #7c899f;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            white-space: nowrap;
+        }
+
+        .reports-table td {
+            padding: 16px 17px;
+            border-top: 1px solid #edf0f5;
+            color: #4c5970;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .reports-table tbody tr:hover {
+            background: #f8faff;
+        }
+
+        /* STATUS BADGES */
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-missing {
+            background: #fff0e8;
+            color: #dc6a29;
+        }
+
+        .status-found {
+            background: #e2f8eb;
+            color: #168b50;
+        }
+
+        /* ACTION BUTTON */
+
+        .view-btn {
+            display: inline-block;
+            background: #eaf0ff;
+            color: #3561d1;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #315ed2;
+            color: white;
+        }
+
+        #dashboardMessage {
+            padding: 15px 22px;
+            color: #d04444;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE TABLET */
+
+        @media (max-width: 1200px) {
+            .stats-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .dashboard-main {
+                padding: 28px 25px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 255px;
+                transform: translateX(-100%);
+                transition: transform .3s ease;
+                box-shadow: 10px 0 30px rgba(0,0,0,.15);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .dashboard-main {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px 16px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .dashboard-header {
+                gap: 12px;
+                margin-bottom: 22px;
+            }
+
+            .header-title {
+                flex: 1;
+            }
+
+            .header-title h1 {
+                font-size: 22px;
+            }
+
+            .header-title p {
+                font-size: 10px;
+            }
+
+            .welcome-label {
+                display: none;
+            }
+
+            .user-avatar {
+                width: 39px;
+                height: 39px;
+            }
+
+            .welcome-banner {
+                padding: 22px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 17px;
+            }
+
+            .welcome-banner p {
+                font-size: 11px;
+            }
+
+            .banner-icon {
+                font-size: 34px;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 17px 13px;
+            }
+
+            .stat-card h2 {
+                font-size: 24px;
+            }
+
+            .stat-card p {
+                font-size: 10px;
+            }
+
+            .stat-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+            }
+
+            .section-header {
+                padding: 17px;
+            }
+
+            .recent-section {
+                margin-top: 20px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 420px) {
+
+            .dashboard-main {
+                padding: 16px 12px;
+            }
+
+            .header-title h1 {
+                font-size: 19px;
+            }
+
+            .welcome-banner {
+                padding: 18px;
+            }
+
+            .welcome-banner h2 {
+                font-size: 15px;
+            }
+
+            .banner-icon {
+                font-size: 29px;
+            }
+
+            .stats-container {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 14px 11px;
+            }
+
+            .stat-card h2 {
+                font-size: 22px;
+            }
+
+            .section-header h2 {
+                font-size: 14px;
+            }
+
+            .section-header a {
+                font-size: 10px;
+            }
+        }
+
+        /* SIDEBAR OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10,20,40,.45);
+            z-index: 900;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <h2 class="sidebar-logo">
+            🛡️ Child<span>Safe</span>
+        </h2>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="active">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+
+            <a href="report.html">
+                <span class="nav-icon">📝</span>
+                Report Missing Child
+            </a>
+
+            <a href="my-reports.html">
+                <span class="nav-icon">📁</span>
+                My Reports
+            </a>
+
+            <a href="search.html">
+                <span class="nav-icon">🔍</span>
+                Search Children
+            </a>
+
+            <a href="profile.html">
+                <span class="nav-icon">👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutBtn" class="logout-btn">
+                🚪 &nbsp; Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="header-title">
+                <h1>Dashboard</h1>
+                <p>Welcome to your ChildSafe account</p>
+            </div>
+
+            <div class="header-right">
+
+                <div class="welcome-label">
+                    <strong>Welcome Back!</strong>
+                    <small>ChildSafe User</small>
+                </div>
+
+                <div class="user-avatar">U</div>
+
+            </div>
+
+        </header>
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div>
+                <h2>Welcome to ChildSafe! 👋</h2>
+
+                <p>
+                    Together, we can make a difference.
+                    Manage your reports, search child records and
+                    support families through responsible information sharing.
+                </p>
+            </div>
+
+            <div class="banner-icon">🛡️</div>
+
+        </section>
+
+        <!-- STATISTICS TITLE -->
+
+        <div class="section-title">
+            <h2>Overview</h2>
+            <p>Your child report statistics at a glance</p>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Total Reports</p>
+                    <div class="stat-icon stat-blue">📋</div>
+                </div>
+                <h2 id="totalReports">0</h2>
+                <small>All your submitted reports</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Missing Children</p>
+                    <div class="stat-icon stat-orange">🔍</div>
+                </div>
+                <h2 id="totalMissing">0</h2>
+                <small>Currently marked missing</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Found Children</p>
+                    <div class="stat-icon stat-green">✓</div>
+                </div>
+                <h2 id="totalFound">0</h2>
+                <small>Reports marked as found</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Boys Reported</p>
+                    <div class="stat-icon stat-purple">👦</div>
+                </div>
+                <h2 id="totalBoys">0</h2>
+                <small>Boy child reports</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Girls Reported</p>
+                    <div class="stat-icon stat-pink">👧</div>
+                </div>
+                <h2 id="totalGirls">0</h2>
+                <small>Girl child reports</small>
+            </div>
+
+        </section>
+
+        <!-- RECENT REPORTS -->
+
+        <section class="recent-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Recent Reports</h2>
+                    <p>Latest child reports submitted from your account</p>
+                </div>
+
+                <a href="my-reports.html">
+                    View All Reports →
+                </a>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="reports-table">
+
+                    <thead>
+                        <tr>
+                            <th>Child Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentReports">
+
+                        <tr>
+                            <td colspan="6" style="text-align:center;padding:30px;">
+                                Loading reports...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="dashboardMessage"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MOBILE MENU JAVASCRIPT -->
+
+<script>
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+    function openSidebar() {
+        sidebar.classList.add("open");
+        sidebarOverlay.classList.add("show");
+        mobileMenuBtn.textContent = "✕";
+        mobileMenuBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("show");
+        mobileMenuBtn.textContent = "☰";
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    mobileMenuBtn.addEventListener("click", function () {
+        if (sidebar.classList.contains("open")) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+
+    sidebarOverlay.addEventListener("click", closeSidebar);
+
+    sidebar.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeSidebar);
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) {
+            closeSidebar();
+        }
+    });
+</script>
+
+<!-- YOUR EXISTING BACKEND JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>

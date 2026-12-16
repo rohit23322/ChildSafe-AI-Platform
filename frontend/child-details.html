@@ -1,0 +1,1355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Child Details | ChildSafe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #2457d6;
+    --primary-dark: #173b70;
+    --background: #f4f7fc;
+    --text: #17243a;
+    --muted: #718096;
+    --border: #e7edf5;
+    --white: #ffffff;
+    --green: #168653;
+    --red: #c04444;
+    --orange: #c17b16;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    background: #142b4b;
+    color: white;
+    width: 250px;
+    min-height: 100vh;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0 0 40px;
+    padding-left: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-nav a {
+    color: #c7d3e5;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: white;
+    background: #294c7a;
+}
+
+/* Main */
+
+.dashboard-main {
+    padding: 35px;
+    width: 100%;
+    min-width: 0;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -.8px;
+}
+
+.page-header p {
+    color: var(--muted);
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+.header-tag {
+    background: #e9efff;
+    color: var(--primary);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Panels */
+
+.panel,
+.ai-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(30, 50, 90, .04);
+    padding: 25px;
+    margin-bottom: 24px;
+    max-width: 1100px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.section-description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 22px;
+}
+
+/* Notices */
+
+.notice {
+    max-width: 1100px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.notice.error {
+    background: #fff5f5;
+    color: #a52e2e;
+    border-color: #f5d4d4;
+}
+
+/* Child profile */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.photo-container {
+    width: 100%;
+}
+
+#childImage {
+    display: none;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #edf2f8;
+}
+
+.photo-placeholder {
+    height: 280px;
+    width: 100%;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #eaf0fc, #f5f7fb);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8293ad;
+    gap: 10px;
+    text-align: center;
+    padding: 15px;
+}
+
+.photo-icon {
+    font-size: 48px;
+}
+
+.photo-placeholder p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.child-name {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.report-id {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.status-row {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.status-badge,
+.type-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.status-badge.missing {
+    color: #a53b3b;
+    background: #fff0f0;
+}
+
+.status-badge.found {
+    color: #137548;
+    background: #e9f9f0;
+}
+
+.type-badge {
+    background: #eaf0ff;
+    color: #2457d6;
+}
+
+/* Details grid */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.detail-item {
+    background: #fbfcff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+    transition: .2s;
+}
+
+.detail-item:hover {
+    border-color: #b8c9f5;
+    box-shadow: 0 5px 15px rgba(36, 87, 214, .06);
+    transform: translateY(-2px);
+}
+
+.detail-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin-bottom: 9px;
+}
+
+.detail-value {
+    color: #24344c;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.contact-item {
+    background: #f1f6ff;
+    border-color: #d9e5ff;
+}
+
+.contact-item .detail-value {
+    color: #2457d6;
+}
+
+.description-box {
+    background: #f7f9fd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 17px;
+}
+
+.description-box .detail-value {
+    line-height: 1.7;
+    font-weight: 400;
+    white-space: pre-wrap;
+}
+
+/* Buttons */
+
+.btn {
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    transition: .2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    color: white;
+    background: var(--primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #edf2f8;
+    color: #34445e;
+}
+
+.btn-secondary:hover {
+    background: #e1e8f1;
+}
+
+.btn-ai {
+    color: white;
+    background: linear-gradient(120deg, #2457d6, #6949d8);
+}
+
+.btn-ai:hover:not(:disabled) {
+    opacity: .9;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+/* AI section */
+
+.ai-panel {
+    scroll-margin-top: 20px;
+}
+
+.ai-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.ai-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.ai-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eaf0ff;
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.ai-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2457d6;
+    background: #edf2ff;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+.ai-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+.ai-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.ai-message {
+    padding: 16px;
+    border-radius: 10px;
+    background: #f3f6fb;
+    color: #596a83;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ai-message.error {
+    background: #fff2f2;
+    color: #a52e2e;
+}
+
+.ai-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 20px;
+}
+
+/* Match cards */
+
+.match-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 19px;
+    background: #fff;
+    transition: .2s;
+    min-width: 0;
+}
+
+.match-card:hover {
+    border-color: #b8c9f5;
+    box-shadow: 0 6px 18px rgba(36, 87, 214, .07);
+}
+
+.match-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.match-type {
+    font-size: 14px;
+    font-weight: 750;
+    color: #233750;
+}
+
+.match-id {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.match-score {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.match-label {
+    display: inline-flex;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+    margin-top: 15px;
+}
+
+.high-similarity {
+    background: #e8f8ee;
+    color: #168653;
+}
+
+.moderate-similarity {
+    background: #fff5df;
+    color: #a66a10;
+}
+
+.low-similarity {
+    background: #fff0f0;
+    color: #b13e3e;
+}
+
+.progress-track {
+    height: 8px;
+    background: #edf1f7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 13px 0 18px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #4777e9, #2457d6);
+    transition: width .8s ease;
+}
+
+.match-info {
+    display: grid;
+    gap: 11px;
+}
+
+.match-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.match-info-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.match-info-value {
+    font-size: 12px;
+    color: #34445e;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.match-action {
+    width: 100%;
+    margin-top: 17px;
+}
+
+/* Safety notice */
+
+.safety-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #fff8e9;
+    border: 1px solid #f3e1b8;
+    border-radius: 11px;
+    padding: 17px;
+    margin-top: 22px;
+}
+
+.safety-icon {
+    font-size: 22px;
+}
+
+.safety-notice strong {
+    font-size: 13px;
+    color: #805316;
+}
+
+.safety-notice p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #806438;
+    margin: 6px 0 0;
+}
+
+/* Responsive */
+
+@media(max-width: 950px) {
+    .profile-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .ai-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .dashboard-main {
+        padding: 20px 14px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin: 0 0 12px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .sidebar-nav a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-container {
+        max-width: 280px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .panel,
+    .ai-panel {
+        padding: 18px;
+    }
+}
+
+@media(max-width: 420px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-score {
+        font-size: 21px;
+    }
+
+    .ai-controls .btn {
+        width: 100%;
+    }
+
+    .action-row .btn {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>ChildSafe.</h2>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">▦ Dashboard</a>
+            <a href="report.html">＋ Report Child</a>
+            <a href="my-reports.html">▤ My Reports</a>
+            <a href="search.html">⌕ Search Children</a>
+            <a href="profile.html">♙ My Profile</a>
+            <a href="#" onclick="logout()">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="dashboard-main">
+
+        <div class="page-header">
+            <div>
+                <h1>Child Details</h1>
+                <p>View report information and AI-powered possible matches.</p>
+            </div>
+            <span class="header-tag">CHILDSAFE PLATFORM</span>
+        </div>
+
+        <div id="detailsMessage" class="notice">
+            Loading child information...
+        </div>
+
+        <!-- Child Profile -->
+        <section class="panel" id="childDetails" hidden>
+
+            <h2 class="section-title">Child Profile</h2>
+
+            <p class="section-description">
+                Detailed information associated with this child report.
+            </p>
+
+            <div class="profile-layout">
+
+                <div class="photo-container">
+
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <span class="photo-icon">♙</span>
+                        <p>Child photo not available</p>
+                    </div>
+
+                    <img id="childImage" alt="Child report photo">
+
+                    <p id="imageMessage"
+                       style="font-size:11px;color:#718096;margin-top:9px;">
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h2 class="child-name" id="detailName">Loading...</h2>
+
+                    <div class="report-id">
+                        Report ID: <strong id="detailId"></strong>
+                    </div>
+
+                    <div class="status-row">
+                        <span class="type-badge" id="detailTypeBadge">Report</span>
+                        <span class="status-badge" id="detailStatusBadge">Status</span>
+                    </div>
+
+                    <div class="details-grid">
+
+                        <div class="detail-item">
+                            <div class="detail-label">Age</div>
+                            <div class="detail-value" id="detailAge">-</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Gender</div>
+                            <div class="detail-value" id="detailGender">-</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Height</div>
+                            <div class="detail-value" id="detailHeight">-</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Report Date</div>
+                            <div class="detail-value" id="detailDate">-</div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-label">Last Seen Location</div>
+                            <div class="detail-value" id="detailLocation">-</div>
+                        </div>
+
+                        <!-- New Contact Details -->
+                        <div class="detail-item contact-item">
+                            <div class="detail-label">Reporter Phone Number</div>
+                            <div class="detail-value" id="detailPhone">Not available</div>
+                        </div>
+
+                        <div class="detail-item contact-item">
+                            <div class="detail-label">Relationship to Child</div>
+                            <div class="detail-value" id="detailRelation">Not available</div>
+                        </div>
+
+                    </div>
+
+                    <div class="description-box">
+                        <div class="detail-label">Description</div>
+                        <div class="detail-value" id="detailDescription">-</div>
+                    </div>
+
+                    <div class="action-row">
+
+                        <button class="btn btn-secondary"
+                                onclick="history.back()">
+                            ← Go Back
+                        </button>
+
+                        <button class="btn btn-ai"
+                                id="runAiButton"
+                                onclick="openAiMatching()"
+                                disabled>
+                            ✦ Run AI Matching
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Matching -->
+        <section class="ai-panel" id="aiSection" hidden>
+
+            <div class="ai-heading-row">
+
+                <h2 class="ai-title">
+                    <span class="ai-icon">✦</span>
+                    AI Matching Intelligence
+                </h2>
+
+                <span class="ai-tag">AI POWERED</span>
+
+            </div>
+
+            <p class="ai-subtitle">
+                The text-similarity system compares active Missing and Found
+                reports to identify potentially related cases.
+            </p>
+
+            <div class="ai-controls">
+                <button class="btn btn-primary"
+                        id="refreshAiButton"
+                        onclick="loadAiMatches(currentChildId)">
+                    ↻ Run AI Matching Again
+                </button>
+            </div>
+
+            <div id="aiMessage" class="ai-message">
+                Checking possible matches...
+            </div>
+
+            <div id="aiResults" class="ai-results"></div>
+
+            <div class="safety-notice">
+                <span class="safety-icon">⚠</span>
+                <div>
+                    <strong>Important: Human Verification Required</strong>
+                    <p>
+                        AI similarity scores indicate possible similarities
+                        only. They do not identify or confirm a child's
+                        identity. All possible matches must be reviewed
+                        by authorized personnel. Do not contact or share
+                        a child's personal information based only on an
+                        AI-generated result.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8000";
+const currentToken =
+    localStorage.getItem("access_token") ||
+    sessionStorage.getItem("access_token");
+
+let currentChildId = null;
+let currentImageUrl = null;
+let aiRequestInProgress = false;
+
+/* Logout */
+
+function logout() {
+    localStorage.removeItem("access_token");
+    sessionStorage.removeItem("access_token");
+    window.location.href = "login.html";
+}
+
+/* Safe text helper */
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    element.textContent =
+        value !== null && value !== undefined && value !== ""
+            ? String(value)
+            : "Not available";
+}
+
+/* AI message */
+
+function showAiMessage(message, isError = false) {
+    const element = document.getElementById("aiMessage");
+    element.textContent = message;
+    element.classList.toggle("error", isError);
+}
+
+/* Error message */
+
+function showDetailsError(message) {
+    const element = document.getElementById("detailsMessage");
+    element.hidden = false;
+    element.textContent = message;
+    element.classList.add("error");
+}
+
+/* Authorization */
+
+function getAuthHeaders() {
+    return {
+        "Authorization": `Bearer ${currentToken}`
+    };
+}
+
+/* Load child image */
+
+async function loadChildImage(childId) {
+
+    const image = document.getElementById("childImage");
+    const placeholder = document.getElementById("photoPlaceholder");
+    const imageMessage = document.getElementById("imageMessage");
+
+    image.style.display = "none";
+    placeholder.style.display = "flex";
+    imageMessage.textContent = "";
+
+    if (currentImageUrl) {
+        URL.revokeObjectURL(currentImageUrl);
+        currentImageUrl = null;
+    }
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/images/${encodeURIComponent(childId)}`,
+            {
+                headers: getAuthHeaders()
+            }
+        );
+
+        if (!response.ok) {
+            imageMessage.textContent =
+                response.status === 404
+                    ? "No photo uploaded for this report."
+                    : `Unable to load photo. HTTP ${response.status}`;
+            return;
+        }
+
+        const blob = await response.blob();
+
+        if (!blob.type.startsWith("image/")) {
+            imageMessage.textContent = "Invalid image received.";
+            return;
+        }
+
+        currentImageUrl = URL.createObjectURL(blob);
+        image.src = currentImageUrl;
+        image.style.display = "block";
+        placeholder.style.display = "none";
+
+    } catch (error) {
+        console.error("Image error:", error);
+        imageMessage.textContent = "Unable to load child photo.";
+    }
+}
+
+/* Match detail helper */
+
+function createMatchDetail(label, value) {
+
+    const item = document.createElement("div");
+    item.className = "match-info-item";
+
+    const heading = document.createElement("span");
+    heading.className = "match-info-label";
+    heading.textContent = label;
+
+    const content = document.createElement("span");
+    content.className = "match-info-value";
+
+    content.textContent =
+        value !== null && value !== undefined && value !== ""
+            ? String(value)
+            : "Not available";
+
+    item.append(heading, content);
+    return item;
+}
+
+/* AI match card */
+
+function createMatchCard(match) {
+
+    const card = document.createElement("article");
+    card.className = "match-card";
+
+    const top = document.createElement("div");
+    top.className = "match-top";
+
+    const left = document.createElement("div");
+
+    const type = document.createElement("div");
+    type.className = "match-type";
+    type.textContent = `Possible ${match.report_type || "Unknown"} Report`;
+
+    const id = document.createElement("div");
+    id.className = "match-id";
+    id.textContent = `Report #${match.child_id}`;
+
+    left.append(type, id);
+
+    const score = document.createElement("div");
+    score.className = "match-score";
+
+    const numericScore = Number(match.similarity_score);
+
+    const safeScore = Number.isFinite(numericScore)
+        ? Math.min(100, Math.max(0, numericScore))
+        : 0;
+
+    score.textContent = `${safeScore.toFixed(2)}%`;
+
+    top.append(left, score);
+    card.appendChild(top);
+
+    const label = document.createElement("span");
+    label.className = "match-label";
+
+    const labelText = match.match_label || "Similarity";
+    label.textContent = labelText;
+
+    if (labelText === "High Similarity") {
+        label.classList.add("high-similarity");
+    } else if (labelText === "Moderate Similarity") {
+        label.classList.add("moderate-similarity");
+    } else {
+        label.classList.add("low-similarity");
+    }
+
+    card.appendChild(label);
+
+    const track = document.createElement("div");
+    track.className = "progress-track";
+
+    const fill = document.createElement("div");
+    fill.className = "progress-fill";
+    fill.style.width = `${safeScore}%`;
+
+    track.appendChild(fill);
+    card.appendChild(track);
+
+    const info = document.createElement("div");
+    info.className = "match-info";
+
+    info.append(
+        createMatchDetail("Age", match.age),
+        createMatchDetail("Gender", match.gender),
+        createMatchDetail("Location", match.location),
+        createMatchDetail("Description", match.description)
+    );
+
+    card.appendChild(info);
+
+    const link = document.createElement("a");
+    link.className = "btn btn-primary match-action";
+    link.textContent = "View Matching Report";
+    link.href =
+        `child-details.html?id=${encodeURIComponent(match.child_id)}`;
+
+    card.appendChild(link);
+
+    return card;
+}
+
+/* Open AI section */
+
+function openAiMatching() {
+
+    const section = document.getElementById("aiSection");
+    section.hidden = false;
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    loadAiMatches(currentChildId);
+}
+
+/* Load AI matches */
+
+async function loadAiMatches(childId) {
+
+    if (!childId || !currentToken) {
+        showAiMessage("Missing report ID or login session.", true);
+        return;
+    }
+
+    if (aiRequestInProgress) return;
+
+    const results = document.getElementById("aiResults");
+    const refreshButton = document.getElementById("refreshAiButton");
+    const runButton = document.getElementById("runAiButton");
+
+    aiRequestInProgress = true;
+
+    refreshButton.disabled = true;
+    runButton.disabled = true;
+    results.replaceChildren();
+
+    showAiMessage(
+        "AI is comparing active Missing and Found reports. Please wait..."
+    );
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/children/ai-matches/${encodeURIComponent(childId)}`,
+            {
+                method: "GET",
+                headers: getAuthHeaders()
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || `AI matching failed. HTTP ${response.status}`
+            );
+        }
+
+        if (!Array.isArray(data.matches) || data.matches.length === 0) {
+            showAiMessage(
+                "No possible matches found right now. Possible matches will appear when suitable active reports are available."
+            );
+            return;
+        }
+
+        const totalMatches = Number.isFinite(Number(data.total_matches))
+            ? Number(data.total_matches)
+            : data.matches.length;
+
+        showAiMessage(
+            `${totalMatches} possible match(es) found. Please review the results carefully.`
+        );
+
+        data.matches.forEach(match => {
+            results.appendChild(createMatchCard(match));
+        });
+
+    } catch (error) {
+
+        console.error("AI matching error:", error);
+        showAiMessage(error.message, true);
+
+        const retry = document.createElement("button");
+        retry.className = "btn btn-primary";
+        retry.style.marginTop = "14px";
+        retry.textContent = "Retry AI Matching";
+
+        retry.addEventListener("click", () => {
+            loadAiMatches(childId);
+        });
+
+        results.appendChild(retry);
+
+    } finally {
+
+        aiRequestInProgress = false;
+        refreshButton.disabled = false;
+        runButton.disabled = false;
+    }
+}
+
+/* Load child details */
+
+async function loadChildDetails() {
+
+    const params = new URLSearchParams(window.location.search);
+    const childId = params.get("id");
+
+    const message = document.getElementById("detailsMessage");
+
+    if (!childId) {
+        showDetailsError("Child report ID is missing.");
+        return;
+    }
+
+    if (!currentToken) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentChildId = childId;
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/children/${encodeURIComponent(childId)}`,
+            {
+                method: "GET",
+                headers: getAuthHeaders()
+            }
+        );
+
+        if (response.status === 401) {
+            logout();
+            return;
+        }
+
+        if (!response.ok) {
+
+            let errorMessage =
+                `Unable to load child details. HTTP ${response.status}`;
+
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.detail || errorMessage;
+            } catch (error) {
+                console.error("Error reading response:", error);
+            }
+
+            throw new Error(errorMessage);
+        }
+
+        const child = await response.json();
+
+        /* Basic child details */
+
+        setText("detailName", child.child_name);
+        setText("detailId", child.id ?? childId);
+        setText("detailAge", child.age);
+        setText("detailGender", child.gender);
+
+        setText(
+            "detailHeight",
+            child.height_cm != null
+                ? `${child.height_cm} cm`
+                : null
+        );
+
+        setText("detailLocation", child.last_seen_location);
+        setText("detailDate", child.missing_date);
+        setText("detailDescription", child.description);
+
+        /* Reporter contact information */
+
+        setText(
+            "detailPhone",
+            child.contact_phone ??
+            child.phone_number ??
+            child.phone
+        );
+
+        setText(
+            "detailRelation",
+            child.reporter_relation ??
+            child.relation
+        );
+
+        /* Report type */
+
+        const reportType = (child.report_type || "Unknown").toLowerCase();
+        const status = (child.status || "Unknown").toLowerCase();
+
+        const typeBadge = document.getElementById("detailTypeBadge");
+
+        typeBadge.textContent =
+            reportType.charAt(0).toUpperCase() + reportType.slice(1);
+
+        /* Report status */
+
+        const statusBadge = document.getElementById("detailStatusBadge");
+
+        statusBadge.textContent =
+            status.charAt(0).toUpperCase() + status.slice(1);
+
+        statusBadge.className = "status-badge";
+
+        if (status === "missing") {
+            statusBadge.classList.add("missing");
+        } else if (status === "found") {
+            statusBadge.classList.add("found");
+        }
+
+        /* Show profile */
+
+        document.getElementById("childDetails").hidden = false;
+        message.hidden = true;
+
+        /* Load photo */
+
+        await loadChildImage(childId);
+
+        /* AI matching */
+
+        const isActiveReport =
+            (reportType === "missing" || reportType === "found") &&
+            status === reportType;
+
+        const runButton = document.getElementById("runAiButton");
+        const aiSection = document.getElementById("aiSection");
+
+        if (isActiveReport) {
+
+            runButton.disabled = false;
+            aiSection.hidden = false;
+
+            await loadAiMatches(childId);
+
+        } else {
+
+            runButton.disabled = true;
+            aiSection.hidden = false;
+
+            showAiMessage(
+                "AI matching is available only for active Missing or Found reports. This report is not currently active."
+            );
+
+            document.getElementById("refreshAiButton").disabled = true;
+        }
+
+    } catch (error) {
+
+        console.error("Child details error:", error);
+        showDetailsError(error.message);
+    }
+}
+
+/* Cleanup image URL */
+
+window.addEventListener("beforeunload", () => {
+    if (currentImageUrl) {
+        URL.revokeObjectURL(currentImageUrl);
+    }
+});
+
+/* Start */
+
+document.addEventListener("DOMContentLoaded", loadChildDetails);
+</script>
+
+</body>
+</html>

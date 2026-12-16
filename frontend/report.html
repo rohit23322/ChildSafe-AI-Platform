@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Missing Child | ChildSafe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101b35;
+    --blue: #3568e8;
+    --text: #17233b;
+    --muted: #718096;
+    --border: #e5eaf2;
+    --bg: #f4f7fc;
+    --green: #16834b;
+    --red: #d83d4a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: var(--navy);
+    color: white;
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform .25s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 30px;
+    border-bottom: 1px solid #293752;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: linear-gradient(135deg,#4384ff,#6255e9);
+}
+
+.brand h2 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand h2 span {
+    color: #79a5ff;
+}
+
+.brand small {
+    display: block;
+    color: #95a5c0;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    margin-top: 4px;
+}
+
+.nav-heading {
+    color: #8493ae;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 27px 12px 13px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #bdc9dd;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.sidebar-nav a:hover {
+    background: #1e3051;
+    color: white;
+}
+
+.sidebar-nav a.active {
+    background: linear-gradient(110deg,#315fea,#584ee5);
+    color: white;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #293752;
+    padding: 17px 10px 0;
+    color: #9baac3;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    padding: 30px 40px 55px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.breadcrumb span {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.secure-label {
+    background: #e6f7ed;
+    color: var(--green);
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* NOTICE */
+
+.notice {
+    display: flex;
+    gap: 14px;
+    padding: 17px 19px;
+    background: #edf3ff;
+    border: 1px solid #dce7ff;
+    border-radius: 12px;
+    margin-bottom: 23px;
+}
+
+.notice-icon {
+    font-size: 21px;
+}
+
+.notice strong {
+    color: #234b9b;
+    font-size: 12px;
+}
+
+.notice p {
+    color: #526b98;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 5px;
+}
+
+/* FORM */
+
+.form-card {
+    max-width: 1100px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 8px 35px rgba(28,48,85,.045);
+}
+
+.card-header {
+    padding: 24px 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.card-header h2 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.card-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.required-note {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.form-body {
+    padding: 29px 30px;
+}
+
+.section {
+    margin-bottom: 27px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 21px;
+}
+
+.section-number {
+    width: 31px;
+    height: 31px;
+    background: #edf3ff;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.section-heading h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 19px;
+}
+
+.group {
+    min-width: 0;
+}
+
+.group.full {
+    grid-column: 1/-1;
+}
+
+.group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #34435d;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: var(--red);
+}
+
+.group input,
+.group select,
+.group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dfe5ef;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.group input:focus,
+.group select:focus,
+.group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(53,104,232,.1);
+}
+
+.group input::placeholder,
+.group textarea::placeholder {
+    color: #a1adbf;
+}
+
+.group textarea {
+    resize: vertical;
+    min-height: 105px;
+    line-height: 1.7;
+}
+
+.help {
+    color: #8c98aa;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 29px 0;
+}
+
+/* PHONE */
+
+.phone-field {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid #dfe5ef;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.phone-field:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(53,104,232,.1);
+}
+
+.country-code {
+    background: #f5f7fb;
+    border-right: 1px solid #e1e7f0;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    color: #34435d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.phone-field input {
+    border: none;
+    border-radius: 0;
+    box-shadow: none !important;
+    min-width: 0;
+}
+
+.phone-field input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+/* IMAGE UPLOAD */
+
+.upload-box {
+    border: 2px dashed #cad7eb;
+    background: #f9fbff;
+    border-radius: 14px;
+    padding: 27px 20px;
+    text-align: center;
+    transition: .2s;
+}
+
+.upload-box:hover,
+.upload-box.dragover {
+    border-color: var(--blue);
+    background: #f0f5ff;
+}
+
+.upload-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: #e9f0ff;
+    margin: 0 auto 13px;
+    font-size: 25px;
+}
+
+.upload-box h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.upload-box p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.upload-box input {
+    max-width: 300px;
+    width: 100%;
+    font-size: 11px;
+}
+
+#imagePreview {
+    display: none;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    margin: 20px auto 0;
+    border-radius: 13px;
+    border: 3px solid white;
+    box-shadow: 0 5px 20px #0002;
+}
+
+/* FOOTER */
+
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 30px;
+    background: #fbfcff;
+    border-top: 1px solid var(--border);
+}
+
+.privacy {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.submit-btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg,#3568e8,#514fe0);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #3568e833;
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#reportMessage {
+    display: none;
+    margin: 20px 30px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+#reportMessage.success {
+    display: block;
+    color: #137a46;
+    background: #eaf8f0;
+    border: 1px solid #c8eed8;
+}
+
+#reportMessage.error {
+    display: block;
+    color: #b42332;
+    background: #fff0f1;
+    border: 1px solid #ffd2d6;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+    display: none;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.overlay {
+    display: none;
+}
+
+@media(max-width:1000px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #0c183b80;
+        z-index: 90;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 25px;
+    }
+
+    .mobile-menu {
+        display: inline-block;
+    }
+}
+
+@media(max-width:650px) {
+    .main {
+        padding: 18px 13px 35px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .group.full {
+        grid-column: auto;
+    }
+
+    .form-body {
+        padding: 22px 17px;
+    }
+
+    .card-header {
+        padding: 20px 17px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 17px;
+    }
+
+    .submit-btn {
+        width: 100%;
+    }
+
+    #reportMessage {
+        margin: 15px 17px;
+    }
+
+    .notice {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+            <h2>Child<span>Safe</span></h2>
+            <small>CHILD PROTECTION SYSTEM</small>
+        </div>
+    </div>
+
+    <div class="nav-heading">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+        <a href="dashboard.html">
+            <span class="nav-icon">▦</span> Dashboard
+        </a>
+
+        <a href="report.html" class="active">
+            <span class="nav-icon">＋</span> Report Missing Child
+        </a>
+
+        <a href="my-reports.html">
+            <span class="nav-icon">▤</span> My Reports
+        </a>
+
+        <a href="search.html">
+            <span class="nav-icon">⌕</span> Search Children
+        </a>
+
+        <a href="profile.html">
+            <span class="nav-icon">♙</span> My Profile
+        </a>
+
+        <a href="#" id="logoutBtn">
+            <span class="nav-icon">↪</span> Logout
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <strong>ChildSafe</strong><br>
+        Together for a Safer Tomorrow
+    </div>
+
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:flex-start;gap:13px;">
+
+        <button class="mobile-menu" id="menuBtn" type="button"
+                aria-label="Open navigation">☰</button>
+
+        <div>
+            <div class="breadcrumb">Dashboard / <span>New Report</span></div>
+            <h1>Report a Missing Child</h1>
+            <p>Share accurate information to help bring a child home.</p>
+        </div>
+
+    </div>
+
+    <div class="secure-label">🔒 SECURE REPORT</div>
+
+</header>
+
+<!-- NOTICE -->
+<section class="notice">
+    <div class="notice-icon">ℹ️</div>
+    <div>
+        <strong>Important reporting information</strong>
+        <p>
+            Provide accurate information and a recent photograph.
+            For immediate emergencies, contact local police directly.
+            ChildSafe is a reporting platform and does not replace emergency services.
+        </p>
+    </div>
+</section>
+
+<!-- REPORT FORM -->
+<form id="reportForm" class="form-card">
+
+    <div class="card-header">
+        <div>
+            <h2>Missing Child Report Form</h2>
+            <p>Complete the details below to submit a report.</p>
+        </div>
+        <span class="required-note">* REQUIRED FIELDS</span>
+    </div>
+
+    <div class="form-body">
+
+        <!-- SECTION 1 -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h3>Child Personal Information</h3>
+                    <p>Enter the child's identifying details.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="group">
+                    <label for="child_name">Child's Full Name <span class="required">*</span></label>
+                    <input type="text" id="child_name"
+                           minlength="2" maxlength="100"
+                           placeholder="Enter child's full name" required>
+                </div>
+
+                <div class="group">
+                    <label for="age">Child's Age <span class="required">*</span></label>
+                    <input type="number" id="age" min="0" max="17"
+                           placeholder="Enter age in years" required>
+                </div>
+
+                <div class="group">
+                    <label for="gender">Gender <span class="required">*</span></label>
+                    <select id="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="group">
+                    <label for="height_cm">Height (cm)</label>
+                    <input type="number" id="height_cm" min="1"
+                           placeholder="Example: 125">
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 2 -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <h3>Missing Incident Details</h3>
+                    <p>Provide the last known location and date.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="group">
+                    <label for="last_seen_location">Last Seen Location <span class="required">*</span></label>
+                    <input type="text" id="last_seen_location"
+                           maxlength="255"
+                           placeholder="Area, city or nearby landmark" required>
+                </div>
+
+                <div class="group">
+                    <label for="missing_date">Missing Date <span class="required">*</span></label>
+                    <input type="date" id="missing_date" required>
+                </div>
+
+                <div class="group full">
+                    <label for="description">Additional Description</label>
+                    <textarea id="description" maxlength="2000"
+                        placeholder="Describe clothing, physical appearance, identifying marks and other useful information..."></textarea>
+                    <p class="help">Include any details that could help identify the child.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 3: CONTACT DETAILS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <h3>Reporter Contact Information</h3>
+                    <p>Provide a phone number for authorized follow-up.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="group">
+                    <label for="contact_phone">
+                        Contact Phone Number <span class="required">*</span>
+                    </label>
+
+                    <div class="phone-field">
+                        <span class="country-code">🇮🇳 +91</span>
+
+                        <input
+                            type="tel"
+                            id="contact_phone"
+                            name="contact_phone"
+                            placeholder="Enter 10-digit mobile number"
+                            inputmode="numeric"
+                            autocomplete="tel-national"
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                            minlength="10"
+                            required
+                        >
+                    </div>
+
+                    <p class="help">Enter a valid 10-digit Indian mobile number.</p>
+                </div>
+
+                <div class="group">
+                    <label for="reporter_relation">
+                        Relationship with Child <span class="required">*</span>
+                    </label>
+
+                    <select
+                        id="reporter_relation"
+                        name="reporter_relation"
+                        required
+                    >
+                        <option value="">Select relationship</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Father">Father</option>
+                        <option value="Mother">Mother</option>
+                        <option value="Guardian">Guardian</option>
+                        <option value="Brother">Brother</option>
+                        <option value="Sister">Sister</option>
+                        <option value="Relative">Relative</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <p class="help">This helps administrators understand the report.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- SECTION 4 -->
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <div>
+                    <h3>Child Photograph</h3>
+                    <p>Upload a recent and clear photograph.</p>
+                </div>
+            </div>
+
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-icon">📷</div>
+
+                <h3>Upload Child Photograph</h3>
+
+                <p>Choose a clear image to help with identification.</p>
+
+                <input
+                    type="file"
+                    id="child_image"
+                    accept="image/jpeg,image/png,image/webp"
+                    required
+                >
+
+                <p class="help">
+                    JPG, PNG or WEBP · Maximum 5 MB
+                </p>
+
+                <img id="imagePreview" alt="Child photograph preview">
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="form-footer">
+
+        <p class="privacy">
+            🔐 Your information is submitted securely.<br>
+            Contact details should only be accessible to authorized personnel.
+        </p>
+
+        <button type="submit" id="submitButton" class="submit-btn">
+            Submit Child Report →
+        </button>
+
+    </div>
+
+    <div id="reportMessage" role="status" aria-live="polite"></div>
+
+</form>
+
+</main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8000";
+
+const form = document.getElementById("reportForm");
+const imageInput = document.getElementById("child_image");
+const imagePreview = document.getElementById("imagePreview");
+const message = document.getElementById("reportMessage");
+const submitButton = document.getElementById("submitButton");
+
+let previewUrl = null;
+
+// GET LOGIN TOKEN
+function getToken() {
+    return localStorage.getItem("access_token") ||
+           sessionStorage.getItem("access_token");
+}
+
+// SHOW MESSAGE
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+}
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    localStorage.removeItem("access_token");
+    sessionStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
+
+    window.location.href = "login.html";
+});
+
+// MOBILE SIDEBAR
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+document.getElementById("menuBtn").addEventListener("click", function() {
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("show");
+});
+
+overlay.addEventListener("click", function() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+});
+
+// DATE LIMIT
+const dateInput = document.getElementById("missing_date");
+
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.max = localToday;
+
+// PHONE VALIDATION
+const phoneInput = document.getElementById("contact_phone");
+
+phoneInput.addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+});
+
+// IMAGE PREVIEW
+imageInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    imagePreview.removeAttribute("src");
+    imagePreview.style.display = "none";
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        showMessage("Please select a JPG, PNG or WEBP image.", "error");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        showMessage("Image must be smaller than 5 MB.", "error");
+        this.value = "";
+        return;
+    }
+
+    message.className = "";
+    message.textContent = "";
+
+    previewUrl = URL.createObjectURL(file);
+    imagePreview.src = previewUrl;
+    imagePreview.style.display = "block";
+});
+
+// FORM SUBMISSION
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const token = getToken();
+
+    if (!token) {
+        showMessage("Please login before submitting a report.", "error");
+        return;
+    }
+
+    const age = Number(document.getElementById("age").value);
+
+    const heightText = document.getElementById("height_cm").value;
+    const height = heightText === "" ? null : Number(heightText);
+
+    const phone = phoneInput.value.trim();
+
+    const relation = document.getElementById("reporter_relation").value;
+
+    const imageFile = imageInput.files[0];
+
+    // AGE VALIDATION
+    if (!Number.isInteger(age) || age < 0 || age > 17) {
+        showMessage("Please enter a valid age between 0 and 17.", "error");
+        return;
+    }
+
+    // HEIGHT VALIDATION
+    if (height !== null && (!Number.isInteger(height) || height < 1)) {
+        showMessage("Please enter a valid height.", "error");
+        return;
+    }
+
+    // PHONE VALIDATION
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        showMessage("Enter a valid 10-digit Indian mobile number.", "error");
+        phoneInput.focus();
+        return;
+    }
+
+    // RELATION VALIDATION
+    if (!relation) {
+        showMessage("Please select your relationship with the child.", "error");
+        document.getElementById("reporter_relation").focus();
+        return;
+    }
+
+    // IMAGE VALIDATION
+    if (!imageFile) {
+        showMessage("Please upload a child photograph.", "error");
+        return;
+    }
+
+    // REQUEST BODY
+    const childData = {
+
+        child_name: document.getElementById("child_name").value.trim(),
+
+        age: age,
+
+        gender: document.getElementById("gender").value,
+
+        height_cm: height,
+
+        last_seen_location: document.getElementById("last_seen_location").value.trim(),
+
+        missing_date: dateInput.value,
+
+        description: document.getElementById("description").value.trim() || null,
+
+        // NEW FIELDS
+        contact_phone: phone,
+
+        reporter_relation: relation
+    };
+
+    // CHECK REQUEST BODY IN BROWSER CONSOLE
+    console.log("Child report request body:", childData);
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting Report...";
+
+    try {
+
+        // STEP 1: CREATE CHILD REPORT
+        showMessage("Creating child report...", "");
+
+        const response = await fetch(`${API_URL}/children/`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify(childData)
+
+        });
+
+        const responseData = await response.json();
+
+        if (!response.ok) {
+
+            const detail = Array.isArray(responseData.detail)
+                ? responseData.detail.map(e => `${e.loc.join(".")}: ${e.msg}`).join("\n")
+                : responseData.detail || "Failed to create child report.";
+
+            throw new Error(detail);
+        }
+
+        const childId = responseData.id;
+
+        if (!childId) {
+            throw new Error("Report created, but no child ID was returned.");
+        }
+
+        // STEP 2: UPLOAD CHILD PHOTO
+        showMessage("Report created. Uploading photograph...", "");
+
+        const formData = new FormData();
+
+        formData.append("file", imageFile);
+
+        const imageResponse = await fetch(
+            `${API_URL}/images/upload/${childId}`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                },
+
+                body: formData
+            }
+        );
+
+        const imageData = await imageResponse.json();
+
+        if (!imageResponse.ok) {
+            throw new Error(
+                "Report created, but photo upload failed: " +
+                (imageData.detail || imageResponse.status)
+            );
+        }
+
+        // SUCCESS
+        showMessage(
+            `Report submitted successfully!\nReport ID: ${childId}\nYour report and photograph have been saved.`,
+            "success"
+        );
+
+        form.reset();
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        imagePreview.removeAttribute("src");
+        imagePreview.style.display = "none";
+
+    } catch(error) {
+
+        console.error("Report submission error:", error);
+
+        showMessage(
+            error.message || "Something went wrong. Please try again.",
+            "error"
+        );
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Child Report →";
+
+    }
+
+});
+
+// CLEAN UP IMAGE PREVIEW
+window.addEventListener("beforeunload", function() {
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+    }
+
+});
+</script>
+
+</body>
+</html>
